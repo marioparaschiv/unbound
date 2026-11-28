@@ -11,6 +11,13 @@ static id hingeInteraction             = nil;
 static UIWindow *hingeWindow           = nil;
 static bool underDisplayCameraObserved = false;
 
+typedef NSArray *(*ReservedRegionQuery)(id, SEL, id, NSUInteger);
+typedef void (^HingeUpdateHandler)(id, id);
+
+@protocol HingeInteractionInitializing
+- (instancetype)initWithUpdateHandler:(HingeUpdateHandler)handler;
+@end
+
 static CGRect rectOf(const island::Frame &frame)
 {
     return CGRectMake(frame.x, frame.y, frame.width, frame.height);
@@ -23,36 +30,60 @@ static bool overlayAllowedForWindow(UIWindow *window, CGRect frame)
         return false;
     }
 
-    if (@available(iOS 27.1, *))
+    SEL querySelector = NSSelectorFromString(@"reservedRegionsOfKind:options:");
+    if (![window respondsToSelector:querySelector])
     {
-        NSArray<UIViewReservedRegion *> *regions =
-            [window reservedRegionsOfKind:[UIViewReservedRegionKind occlusionRegionKind]
-                                  options:UIViewReservedRegionQueryOptionsIncludeInactive];
-        bool hasActiveOcclusion   = false;
-        bool hasInactiveOcclusion = false;
-        for (UIViewReservedRegion *region in regions)
-        {
-            if (!CGRectIntersectsRect(frame, region.frame))
-            {
-                continue;
-            }
-
-            if (region.isActive)
-            {
-                hasActiveOcclusion = true;
-            }
-            else
-            {
-                hasInactiveOcclusion       = true;
-                underDisplayCameraObserved = true;
-            }
-        }
-
-        return island::overlayAllowed(hasActiveOcclusion, hasInactiveOcclusion,
-                                      underDisplayCameraObserved);
+        return true;
     }
 
-    return true;
+    Class kindClass  = NSClassFromString(@"UIViewReservedRegionKind");
+    SEL kindSelector = NSSelectorFromString(@"occlusionRegionKind");
+    if (!kindClass || ![kindClass respondsToSelector:kindSelector])
+    {
+        return false;
+    }
+
+    id kind = ((id (*)(id, SEL)) objc_msgSend)(kindClass, kindSelector);
+    if (!kind)
+    {
+        return false;
+    }
+
+    NSArray *regions        = ((ReservedRegionQuery) objc_msgSend)(window, querySelector, kind, 1);
+    bool hasActiveOcclusion = false;
+    bool hasInactiveOcclusion = false;
+    SEL frameSelector         = NSSelectorFromString(@"frame");
+    SEL activeSelector        = NSSelectorFromString(@"isActive");
+    for (id region in regions)
+    {
+        if (![region respondsToSelector:frameSelector]
+            || ![region respondsToSelector:activeSelector])
+        {
+            hasInactiveOcclusion       = true;
+            underDisplayCameraObserved = true;
+            continue;
+        }
+
+        CGRect regionFrame = ((CGRect (*)(id, SEL)) objc_msgSend)(region, frameSelector);
+        if (!CGRectIntersectsRect(frame, regionFrame))
+        {
+            continue;
+        }
+
+        bool active = ((BOOL (*)(id, SEL)) objc_msgSend)(region, activeSelector);
+        if (active)
+        {
+            hasActiveOcclusion = true;
+        }
+        else
+        {
+            hasInactiveOcclusion       = true;
+            underDisplayCameraObserved = true;
+        }
+    }
+
+    return island::overlayAllowed(hasActiveOcclusion, hasInactiveOcclusion,
+                                  underDisplayCameraObserved);
 }
 
 static void removeDynamicIslandOverlay(void)
@@ -89,13 +120,21 @@ static void observeHinge(UIWindow *window)
 
     hingeWindow = window;
 
-    if (@available(iOS 27.1, *))
+    Class hingeClass = NSClassFromString(@"UIHingeInteraction");
+    SEL initializer  = NSSelectorFromString(@"initWithUpdateHandler:");
+    if (!hingeClass || ![hingeClass instancesRespondToSelector:initializer])
     {
-        hingeInteraction = [[UIHingeInteraction alloc]
-            initWithUpdateHandler:^(__unused UIHingeInteraction *interaction,
-                                    __unused UIHingeInteractionUpdate *update) {
-                updateDynamicIslandOverlayForReservedRegions();
-            }];
+        return;
+    }
+
+    HingeUpdateHandler handler = ^(__unused id interaction, __unused id update) {
+        updateDynamicIslandOverlayForReservedRegions();
+    };
+    id<HingeInteractionInitializing> interaction =
+        (id<HingeInteractionInitializing>) [hingeClass alloc];
+    hingeInteraction = [interaction initWithUpdateHandler:handler];
+    if (hingeInteraction)
+    {
         [window addInteraction:hingeInteraction];
     }
 }
