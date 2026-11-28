@@ -63,6 +63,8 @@ enum class Lifecycle
 std::optional<Cutout> cutoutFromSystem(std::optional<Frame> rect);
 double cornerRadius(const Cutout &cutout);
 Frame logoFrame(const Cutout &cutout);
+bool overlayAllowed(bool hasActiveOcclusion, bool hasInactiveOcclusion,
+                    bool previouslyInactiveOcclusion);
 
 class Presentation
 {

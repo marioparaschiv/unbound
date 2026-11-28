@@ -81,6 +81,15 @@ static void startsOnceOnIslandDevices()
     assert(presentation.start(false) == Start::NoIsland);
 }
 
+static void enablesTheOverlayOnlyForAnUnambiguousActiveOcclusion()
+{
+    assert(overlayAllowed(true, false, false));
+    assert(!overlayAllowed(false, true, false));
+    assert(!overlayAllowed(false, false, false));
+    assert(!overlayAllowed(true, true, false));
+    assert(!overlayAllowed(true, false, true));
+}
+
 static void plansShowAndHide()
 {
     const Presentation presentation;
@@ -116,6 +125,7 @@ int main()
     rejectsMissingCutouts();
     fitsTheLogoInsideTheCutout();
     startsOnceOnIslandDevices();
+    enablesTheOverlayOnlyForAnUnambiguousActiveOcclusion();
     plansShowAndHide();
     return 0;
 }

@@ -7,10 +7,97 @@ namespace island = loader::dynamicisland;
 
 static UIView *islandOverlayView = nil;
 static island::Presentation islandPresentation;
+static id hingeInteraction             = nil;
+static UIWindow *hingeWindow           = nil;
+static bool underDisplayCameraObserved = false;
 
 static CGRect rectOf(const island::Frame &frame)
 {
     return CGRectMake(frame.x, frame.y, frame.width, frame.height);
+}
+
+static bool overlayAllowedForWindow(UIWindow *window, CGRect frame)
+{
+    if (!window)
+    {
+        return false;
+    }
+
+    if (@available(iOS 27.1, *))
+    {
+        NSArray<UIViewReservedRegion *> *regions =
+            [window reservedRegionsOfKind:[UIViewReservedRegionKind occlusionRegionKind]
+                                  options:UIViewReservedRegionQueryOptionsIncludeInactive];
+        bool hasActiveOcclusion   = false;
+        bool hasInactiveOcclusion = false;
+        for (UIViewReservedRegion *region in regions)
+        {
+            if (!CGRectIntersectsRect(frame, region.frame))
+            {
+                continue;
+            }
+
+            if (region.isActive)
+            {
+                hasActiveOcclusion = true;
+            }
+            else
+            {
+                hasInactiveOcclusion       = true;
+                underDisplayCameraObserved = true;
+            }
+        }
+
+        return island::overlayAllowed(hasActiveOcclusion, hasInactiveOcclusion,
+                                      underDisplayCameraObserved);
+    }
+
+    return true;
+}
+
+static void removeDynamicIslandOverlay(void)
+{
+    [islandOverlayView removeFromSuperview];
+    islandOverlayView = nil;
+}
+
+static void updateDynamicIslandOverlayForReservedRegions(void)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive)
+        {
+            [Utilities showDynamicIslandOverlay];
+        }
+        else
+        {
+            removeDynamicIslandOverlay();
+        }
+    });
+}
+
+static void observeHinge(UIWindow *window)
+{
+    if (!window || hingeWindow == window)
+    {
+        return;
+    }
+
+    if (hingeWindow && hingeInteraction)
+    {
+        [hingeWindow removeInteraction:hingeInteraction];
+    }
+
+    hingeWindow = window;
+
+    if (@available(iOS 27.1, *))
+    {
+        hingeInteraction = [[UIHingeInteraction alloc]
+            initWithUpdateHandler:^(__unused UIHingeInteraction *interaction,
+                                    __unused UIHingeInteractionUpdate *update) {
+                updateDynamicIslandOverlayForReservedRegions();
+            }];
+        [window addInteraction:hingeInteraction];
+    }
 }
 
 static island::ViewState islandViewState(void)
@@ -307,13 +394,14 @@ static void addRect(UIBezierPath *path, CGFloat x, CGFloat y, CGFloat width, CGF
 
 + (void)showDynamicIslandOverlay
 {
+    observeHinge([self keyWindow]);
     island::Plan plan = islandPresentation.show(islandViewState());
     if (plan.create)
     {
         [self createDynamicIslandOverlayView];
     }
 
-    if (!plan.reveal)
+    if (!plan.reveal || !islandOverlayView)
     {
         return;
     }
@@ -344,13 +432,6 @@ static void addRect(UIBezierPath *path, CGFloat x, CGFloat y, CGFloat width, CGF
 
 + (void)createDynamicIslandOverlayView
 {
-    if (islandOverlayView)
-    {
-        [Logger debug:LOG_CATEGORY_UTILITIES
-               format:@"Island overlay view already exists, skipping creation"];
-        return;
-    }
-
     UIWindow *keyWindow = [self keyWindow];
     if (!keyWindow)
     {
@@ -367,12 +448,30 @@ static void addRect(UIBezierPath *path, CGFloat x, CGFloat y, CGFloat width, CGF
     }
 
     island::Frame frame = cutout->frame;
+    observeHinge(keyWindow);
+    if (!overlayAllowedForWindow(keyWindow, rectOf(frame)))
+    {
+        removeDynamicIslandOverlay();
+        return;
+    }
+
     if (!CGRectContainsRect(keyWindow.bounds, rectOf(frame)))
     {
         [Logger info:LOG_CATEGORY_UTILITIES
               format:@"Screen cutout %@ is outside Discord's window %@, skipping overlay",
                      NSStringFromCGRect(rectOf(frame)), NSStringFromCGRect(keyWindow.bounds)];
         return;
+    }
+
+    if (islandOverlayView)
+    {
+        if (islandOverlayView.superview == keyWindow
+            && CGRectEqualToRect(islandOverlayView.frame, rectOf(frame)))
+        {
+            return;
+        }
+
+        removeDynamicIslandOverlay();
     }
 
     [Logger debug:LOG_CATEGORY_UTILITIES

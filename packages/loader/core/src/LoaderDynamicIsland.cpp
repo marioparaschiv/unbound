@@ -46,6 +46,12 @@ Frame logoFrame(const Cutout &cutout)
     return {(frame.width - width) / 2, (frame.height - fitted) / 2, width, fitted};
 }
 
+bool overlayAllowed(bool hasActiveOcclusion, bool hasInactiveOcclusion,
+                    bool previouslyInactiveOcclusion)
+{
+    return hasActiveOcclusion && !hasInactiveOcclusion && !previouslyInactiveOcclusion;
+}
+
 Start Presentation::start(bool hasCutout)
 {
     if (!hasCutout)

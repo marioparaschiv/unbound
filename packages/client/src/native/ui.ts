@@ -149,7 +149,9 @@ function reanimatedVersionsBuildingItsModule(): [unknown, unknown] {
 }
 
 function hasUIRuntimeHolder(): boolean {
-	return Reflect.get(globalThis, '__UI_WORKLET_RUNTIME_HOLDER') != null;
+	const runtimeHolder = Reflect.get(globalThis, '__UI_WORKLET_RUNTIME_HOLDER');
+
+	return runtimeHolder !== null && runtimeHolder !== undefined;
 }
 
 function uiRuntime(): ResolvedUIRuntime {

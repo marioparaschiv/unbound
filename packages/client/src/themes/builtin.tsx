@@ -189,34 +189,33 @@ function tagThemeContext(mdl: ThemeContextModule) {
 	if (hookPatched.has(mdl)) return;
 
 	hookPatched.add(mdl);
-	HookPatcher.before(mdl, 'RootThemeContextProvider', ({ args }) => {
-		try {
-			tagRootProps(args);
-		} catch (error) {
-			Logger.error('Failed to tag the root theme context:', error);
-		}
-	});
+	HookPatcher.before(mdl, 'RootThemeContextProvider', useTagRootProps);
 }
 
-function tagRootProps(args: [ThemeContextProps?, ...unknown[]]) {
+function useTagRootProps({ args }: { args: [ThemeContextProps?, ...unknown[]] }) {
 	const id = useStore(ThemeStore, (state) => state.applied);
 	const draft = useStore(ThemeStore, (state) => (state.preview ? state.revision : 0));
 	const background = useStore(ThemeStore, (state) => state.background);
-	const [props] = args;
 
-	if (!active) return;
+	try {
+		const [props] = args;
 
-	const tag = [
-		id,
-		draft && `draft${draft}`,
-		background && `${background.url}@${background.opacity}`,
-	]
-		.filter(Boolean)
-		.join(':');
+		if (!active) return;
 
-	if (!tag) return;
+		const tag = [
+			id,
+			draft && `draft${draft}`,
+			background && `${background.url}@${background.opacity}`,
+		]
+			.filter(Boolean)
+			.join(':');
 
-	args[0] = { ...props, enabledExperiments: tagExperiments(props?.enabledExperiments, tag) };
+		if (!tag) return;
+
+		args[0] = { ...props, enabledExperiments: tagExperiments(props?.enabledExperiments, tag) };
+	} catch (error) {
+		Logger.error('Failed to tag the root theme context:', error);
+	}
 }
 
 // Shown while a theme edit is open and no editor screen is, so the user can return to it from anywhere.
