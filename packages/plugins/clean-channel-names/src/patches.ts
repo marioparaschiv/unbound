@@ -1,9 +1,10 @@
 import { flux, patcher, storage } from '@unbound-app/api';
 import { settings } from '@unbound-app/settings';
 
+import { resolveTransforms } from '~/lib/overrides';
 import { createNameCache } from '~/lib/name-cache';
 
-type Channel = { id: string; type?: number; name?: string };
+type Channel = { id: string; type?: number; name?: string; guild_id?: string | null };
 
 const ORIGINAL = Symbol.for('unbound.clean-channel-names.original');
 
@@ -16,11 +17,17 @@ type CleanedChannel = Channel & { [ORIGINAL]?: string; [SHOWN]?: Shown };
 const cleaned = new Set<CleanedChannel>();
 const cache = createNameCache();
 
+// The channel whose settings are open, which shows its original name so saving does not rename it.
 let editing: string | null = null;
+// Changes with the settings and the server overrides, so each record cleans its name again.
 let generation = 0;
 
-function keepsName(id: string): boolean {
-	return id === editing || cache.isKept(id, settings.kept);
+function showName(channel: CleanedChannel, original: string): string {
+	if (channel.id === editing || cache.isKept(channel.id, settings.kept)) return original;
+
+	const transforms = resolveTransforms(channel.type, channel.guild_id);
+
+	return transforms ? cache.clean(original, transforms) : original;
 }
 
 function clean(channel: CleanedChannel | undefined): void {
@@ -36,9 +43,7 @@ function clean(channel: CleanedChannel | undefined): void {
 
 			if (shown?.generation === generation && shown.source === original) return shown.value;
 
-			const value = keepsName(this.id)
-				? original
-				: cache.clean(original, this.type, { spaces: settings.spaces });
+			const value = showName(this, original);
 
 			this[SHOWN] = { generation, source: original, value };
 
@@ -57,6 +62,7 @@ type ChannelStore = {
 	getChannel(id: string): CleanedChannel | undefined;
 	getMutableGuildChannelsForGuild(guildId: string): ChannelsById;
 	getMutableBasicGuildChannelsForGuild(guildId: string): ChannelsById;
+	getMutablePrivateChannels(): ChannelsById;
 };
 
 // `getChannels` groups a guild's channels by kind, such as `SELECTABLE` and `VOCAL`.
@@ -77,9 +83,10 @@ function cleanGroups(groups: Record<string, unknown> | undefined): void {
 }
 
 /**
- * @description Shows channel names cleaned. Patches the `ChannelStore` and `GuildChannelStore` getters the chat header and
- * channel list read to give each channel record a `name` getter that cleans the name it keeps, re-cleans records a
- * channel update replaces, and shows the original while the channel's settings are open.
+ * @description Shows channel names cleaned. Patches the `ChannelStore` and `GuildChannelStore` getters the chat header,
+ * channel list and group DMs read to give each channel record a `name` getter that cleans the name it keeps with the
+ * settings of its kind and server, re-cleans records a channel update replaces, and shows the original while the
+ * channel's settings are open.
  * @returns A function that stops following setting changes.
  */
 export function patchChannelNames(): () => void {
@@ -97,6 +104,7 @@ export function patchChannelNames(): () => void {
 	for (const getter of [
 		'getMutableGuildChannelsForGuild',
 		'getMutableBasicGuildChannelsForGuild',
+		'getMutablePrivateChannels',
 	] as const) {
 		if (typeof ChannelStore[getter] !== 'function') continue;
 
@@ -138,6 +146,7 @@ export function patchChannelNames(): () => void {
 		generation++;
 	});
 
+	// The server overrides live in the same Bucket as the settings.
 	return storage.onChange(
 		({ store }) => store === addon.id,
 		() => {
@@ -164,4 +173,5 @@ export function restoreChannelNames(): void {
 	}
 
 	cleaned.clear();
+	editing = null;
 }

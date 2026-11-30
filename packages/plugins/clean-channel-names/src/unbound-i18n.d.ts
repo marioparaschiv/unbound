@@ -21,6 +21,96 @@ declare module '@unbound-app/i18n' {
 		readonly UNKNOWN_CHANNEL: string;
 		/** Remove channel */
 		readonly REMOVE_CHANNEL: string;
+		/** Characters to keep */
+		readonly KEPT_CHARACTERS: string;
+		/** Characters the advanced cleaning never removes, separated by commas. */
+		readonly KEPT_CHARACTERS_SUBTITLE: string;
+		/** Kinds of channel */
+		readonly CHANNEL_KINDS: string;
+		/** Text channels */
+		readonly GUILD_TEXT: string;
+		/** Voice channels */
+		readonly GUILD_VOICE: string;
+		/** Forums */
+		readonly GUILD_FORUM: string;
+		/** Media channels */
+		readonly MEDIA_CHANNEL: string;
+		/** Categories */
+		readonly GUILD_CATEGORY: string;
+		/** Announcement threads */
+		readonly ANNOUNCEMENT_THREAD: string;
+		/** Public threads */
+		readonly PUBLIC_THREAD: string;
+		/** Private threads */
+		readonly PRIVATE_THREAD: string;
+		/** Group DMs */
+		readonly GROUP_DM: string;
+		/** Cleaning */
+		readonly CLEAN: string;
+		/** Simple */
+		readonly CLEAN_SIMPLE: string;
+		/** Remove emoji and decorative separators, and turn fancy letters into plain ones. */
+		readonly CLEAN_SIMPLE_SUBTITLE: string;
+		/** Advanced */
+		readonly CLEAN_ADVANCED: string;
+		/** Turn fancy letters into plain ones, and keep emoji and the characters to keep. */
+		readonly CLEAN_ADVANCED_SUBTITLE: string;
+		/** Off */
+		readonly CLEAN_OFF: string;
+		/** Leave the characters as written. */
+		readonly CLEAN_OFF_SUBTITLE: string;
+		/** Own characters to keep */
+		readonly KEPT_CHARACTERS_OVERRIDE: string;
+		/** Replaces the global list here. Leave empty to use the global list. */
+		readonly KEPT_CHARACTERS_OVERRIDE_SUBTITLE: string;
+		/** Dashes between words */
+		readonly HYPHENS: string;
+		/** Follow Dashes as spaces */
+		readonly HYPHENS_GLOBAL: string;
+		/** Voice channels always show spaces. */
+		readonly HYPHENS_GLOBAL_SUBTITLE: string;
+		/** Spaces */
+		readonly HYPHENS_SPACES: string;
+		/** Dashes */
+		readonly HYPHENS_DASHES: string;
+		/** Letter case */
+		readonly CASING: string;
+		/** Unchanged */
+		readonly CASING_NONE: string;
+		/** Title case */
+		readonly CASING_TITLE: string;
+		/** Only the first word: Hello world */
+		readonly CASING_TITLE_SUBTITLE: string;
+		/** Capitalize each word */
+		readonly CASING_CAPITALIZE: string;
+		/** Every word: Hello World */
+		readonly CASING_CAPITALIZE_SUBTITLE: string;
+		/** Server overrides */
+		readonly SERVERS: string;
+		/** The servers added here ignore the settings of each kind of channel. */
+		readonly SERVERS_SUBTITLE: string;
+		/** Add server */
+		readonly ADD_SERVER: string;
+		/** Search servers or paste an ID */
+		readonly SEARCH_SERVERS: string;
+		/** No servers found */
+		readonly NO_SERVERS: string;
+		/** Unknown server */
+		readonly UNKNOWN_SERVER: string;
+		/** Custom settings */
+		readonly SERVER_CUSTOM: string;
+		/** Original names */
+		readonly SERVER_DISABLED: string;
+		/** Clean channel names */
+		readonly SERVER_ENABLED: string;
+		/** When off, this server shows its original names. */
+		readonly SERVER_ENABLED_SUBTITLE: string;
+		/** Settings of this server */
+		readonly SERVER_SETTINGS: string;
+		/** Remove server */
+		readonly REMOVE_SERVER: string;
+		/** Remove this server's settings? It will follow the global settings again. */
+		readonly REMOVE_SERVER_CONFIRM: string;
 	};
 
 	/** The placeholder values each message that has placeholders takes. */

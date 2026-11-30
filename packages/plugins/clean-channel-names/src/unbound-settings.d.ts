@@ -138,6 +138,219 @@ declare module '@unbound-app/settings' {
 		 */
 		spaces: boolean;
 		kept: string;
+		/**
+		 * Characters to keep
+		 *
+		 * Characters the advanced cleaning never removes, separated by commas.
+		 */
+		keptCharacters: string;
+		/**
+		 * Text channels
+		 */
+		readonly guildText: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Voice channels
+		 */
+		readonly guildVoice: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Forums
+		 */
+		readonly guildForum: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Media channels
+		 */
+		readonly mediaChannel: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Categories
+		 */
+		readonly guildCategory: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Announcement threads
+		 */
+		readonly announcementThread: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Public threads
+		 */
+		readonly publicThread: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Private threads
+		 */
+		readonly privateThread: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
+		/**
+		 * Group DMs
+		 */
+		readonly groupDm: {
+			/**
+			 * Cleaning
+			 */
+			clean: "simple" | "advanced" | "off";
+			/**
+			 * Own characters to keep
+			 *
+			 * Replaces the global list here. Leave empty to use the global list.
+			 */
+			keptCharacters: string;
+			/**
+			 * Dashes between words
+			 */
+			hyphens: "global" | "spaces" | "dashes";
+			/**
+			 * Letter case
+			 */
+			casing: "none" | "title" | "capitalize";
+		};
 	};
 
 	/** Each setting and section by its dot-separated key. */
@@ -149,6 +362,210 @@ declare module '@unbound-app/settings' {
 		 */
 		"spaces": boolean;
 		"kept": string;
+		/**
+		 * Characters to keep
+		 *
+		 * Characters the advanced cleaning never removes, separated by commas.
+		 */
+		"keptCharacters": string;
+		/**
+		 * Text channels
+		 */
+		"guildText": Settings["guildText"];
+		/**
+		 * Cleaning
+		 */
+		"guildText.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"guildText.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"guildText.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"guildText.casing": "none" | "title" | "capitalize";
+		/**
+		 * Voice channels
+		 */
+		"guildVoice": Settings["guildVoice"];
+		/**
+		 * Cleaning
+		 */
+		"guildVoice.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"guildVoice.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"guildVoice.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"guildVoice.casing": "none" | "title" | "capitalize";
+		/**
+		 * Forums
+		 */
+		"guildForum": Settings["guildForum"];
+		/**
+		 * Cleaning
+		 */
+		"guildForum.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"guildForum.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"guildForum.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"guildForum.casing": "none" | "title" | "capitalize";
+		/**
+		 * Media channels
+		 */
+		"mediaChannel": Settings["mediaChannel"];
+		/**
+		 * Cleaning
+		 */
+		"mediaChannel.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"mediaChannel.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"mediaChannel.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"mediaChannel.casing": "none" | "title" | "capitalize";
+		/**
+		 * Categories
+		 */
+		"guildCategory": Settings["guildCategory"];
+		/**
+		 * Cleaning
+		 */
+		"guildCategory.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"guildCategory.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"guildCategory.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"guildCategory.casing": "none" | "title" | "capitalize";
+		/**
+		 * Announcement threads
+		 */
+		"announcementThread": Settings["announcementThread"];
+		/**
+		 * Cleaning
+		 */
+		"announcementThread.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"announcementThread.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"announcementThread.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"announcementThread.casing": "none" | "title" | "capitalize";
+		/**
+		 * Public threads
+		 */
+		"publicThread": Settings["publicThread"];
+		/**
+		 * Cleaning
+		 */
+		"publicThread.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"publicThread.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"publicThread.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"publicThread.casing": "none" | "title" | "capitalize";
+		/**
+		 * Private threads
+		 */
+		"privateThread": Settings["privateThread"];
+		/**
+		 * Cleaning
+		 */
+		"privateThread.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"privateThread.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"privateThread.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"privateThread.casing": "none" | "title" | "capitalize";
+		/**
+		 * Group DMs
+		 */
+		"groupDm": Settings["groupDm"];
+		/**
+		 * Cleaning
+		 */
+		"groupDm.clean": "simple" | "advanced" | "off";
+		/**
+		 * Own characters to keep
+		 *
+		 * Replaces the global list here. Leave empty to use the global list.
+		 */
+		"groupDm.keptCharacters": string;
+		/**
+		 * Dashes between words
+		 */
+		"groupDm.hyphens": "global" | "spaces" | "dashes";
+		/**
+		 * Letter case
+		 */
+		"groupDm.casing": "none" | "title" | "capitalize";
 	};
 
 	/** Every setting and section by its dot-separated key; buttons and notices are not settings. */

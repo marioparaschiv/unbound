@@ -26,8 +26,6 @@ const SMALL_CAPS: Record<string, string> = {
 	ᴢ: 'z',
 };
 
-const VOICE_TYPES = new Set([2, 13]);
-
 const DECORATION_RANGES: readonly (readonly [number, number])[] = [
 	[0x00a6, 0x00a9],
 	[0x00ae, 0x00b0],
@@ -55,19 +53,14 @@ function isDecoration(character: string): boolean {
 }
 
 /**
- * @description Cleans a channel name: decorative letters become plain ones, emoji and symbol separators go, and text
- * channel dashes become spaces when asked.
+ * @description Cleans a channel name: decorative letters become plain ones, emoji and symbol separators go, and the
+ * words are joined by spaces or dashes.
  * @param name The channel's name.
- * @param type The channel's type; voice and stage channels already use spaces.
- * @param options Whether dashes become spaces.
+ * @param options Whether words are joined by spaces instead of dashes.
  * @returns The clean name, or the original when cleaning would leave nothing.
  */
-export function cleanChannelName(
-	name: string,
-	type: number | undefined,
-	{ spaces }: CleanOptions,
-): string {
-	const separator = spaces || VOICE_TYPES.has(type ?? -1) ? ' ' : '-';
+export function cleanChannelName(name: string, { spaces }: CleanOptions): string {
+	const separator = spaces ? ' ' : '-';
 	const words: string[] = [];
 	let word = '';
 

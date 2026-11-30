@@ -4,9 +4,26 @@ import { settings, useSetting } from '@unbound-app/settings';
 import { messages } from '@unbound-app/i18n';
 import { ui } from '@unbound-app/api';
 
+import { CHANNEL_TYPE_KEYS, type SectionKey } from '~/lib/transform';
+import { TransformPage } from '~/components/transform-page';
+import { SectionRows } from '~/components/section-rows';
+import { ServerList } from '~/components/server-list';
+
+function GlobalTransformPage({ section }: { section: SectionKey }) {
+	const value = useSetting(section);
+
+	return (
+		<TransformPage
+			value={value}
+			onChange={(changes) => Object.assign(settings[section], changes)}
+		/>
+	);
+}
+
 function SettingsPanel() {
 	const spaces = useSetting('spaces');
 	const kept = useSetting('kept');
+	const keptCharacters = useSetting('keptCharacters');
 
 	return (
 		<ui.Page>
@@ -19,7 +36,20 @@ function SettingsPanel() {
 						settings.spaces = next;
 					}}
 				/>
+				<ui.InputRow
+					label={messages.KEPT_CHARACTERS}
+					subLabel={messages.KEPT_CHARACTERS_SUBTITLE}
+					value={keptCharacters}
+					onChange={(next) => {
+						settings.keptCharacters = next;
+					}}
+				/>
 			</ui.Section>
+			<SectionRows
+				title={messages.CHANNEL_KINDS}
+				keys={Object.values(CHANNEL_TYPE_KEYS)}
+				renderPage={(section) => <GlobalTransformPage section={section} />}
+			/>
 			<EntityList
 				kind='channel'
 				title={messages.KEPT}
@@ -37,6 +67,7 @@ function SettingsPanel() {
 					settings.kept = formatIdList(ids);
 				}}
 			/>
+			<ServerList />
 		</ui.Page>
 	);
 }
