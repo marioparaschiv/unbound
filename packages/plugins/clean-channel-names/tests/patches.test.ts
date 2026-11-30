@@ -164,6 +164,41 @@ describe('channel names', () => {
 		await stopPlugin();
 	});
 
+	test('applies the global letter case to every kind of channel, live', async () => {
+		await startPlugin();
+		const { channels } = await read();
+
+		channels.getChannel('1');
+		channels.getChannel('2');
+		settings.casing = 'title';
+
+		expect(text.name).toBe('General chat');
+		expect(voice.name).toBe('Lounge room');
+		await stopPlugin();
+	});
+
+	test('prefers the letter case of the kind of channel to the global one', async () => {
+		settings.casing = 'capitalize';
+		settings.guildVoice.casing = 'none';
+		await startPlugin();
+		const { channels } = await read();
+
+		expect(channels.getChannel('1').name).toBe('General Chat');
+		expect(channels.getChannel('2').name).toBe('lounge room');
+		await stopPlugin();
+	});
+
+	// 13 is a stage channel, which has no settings.
+	test('gives the global letter case to the kinds of channel without settings', async () => {
+		text.type = 13;
+		settings.casing = 'capitalize';
+		await startPlugin();
+		const { channels } = await read();
+
+		expect(channels.getChannel('1').name).toBe('General Chat');
+		await stopPlugin();
+	});
+
 	test('leaves the characters as written when cleaning is off', async () => {
 		await startPlugin();
 		const { channels } = await read();

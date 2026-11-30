@@ -13,13 +13,16 @@ export type HyphenMode = 'global' | 'spaces' | 'dashes';
 /** How names are capitalized. */
 export type Casing = 'none' | 'title' | 'capitalize';
 
+/** The letter case of one kind of channel: the global letter case, or its own. */
+export type CasingSetting = 'global' | Casing;
+
 /** The settings of one kind of channel, global or of a server. */
 export type ChannelTransforms = {
 	clean: CleanSetting;
 	/** The characters the advanced cleaning keeps; an empty list follows the global one. */
 	keptCharacters: string;
 	hyphens: HyphenMode;
-	casing: Casing;
+	casing: CasingSetting;
 };
 
 /** The transforms applied to one name, with the global settings resolved. */
@@ -37,7 +40,7 @@ export const DEFAULT_TRANSFORMS: ChannelTransforms = {
 	clean: 'global',
 	keptCharacters: '',
 	hyphens: 'global',
-	casing: 'none',
+	casing: 'global',
 };
 
 /** The settings section of each Discord channel type that has one. */

@@ -19,6 +19,7 @@ media:
 ## :gear: Settings
 
 - **Cleaning:** how every kind of channel is cleaned, unless its own settings choose another. **Simple**, the default, removes emoji and separators. **Advanced** keeps them and removes only fancy letters. **Off** leaves names as written.
+- **Letter case:** how every kind of channel is capitalized, unless its own settings choose another: unchanged, the default, title case, as `Hello world`, or each word capitalized, as `Hello World`.
 - **Dashes as spaces:** show channel names with spaces between words instead of dashes.
 - **Characters to keep:** the characters the advanced cleaning never removes, separated by commas. It starts with the `│, ┃, ・, ︙` separators.
 - **Keep original names:** channels that keep their names as their server set them.
@@ -28,7 +29,7 @@ Each kind of channel has its own settings: text, voice, forum and media channels
 - **Cleaning:** follow the global cleaning, the default, or pick another for this kind of channel.
 - **Own characters to keep:** a list that replaces the global one for the advanced cleaning of this kind of channel.
 - **Dashes as spaces:** follows the global switch until you change it, which overrides it for this kind of channel. **Follow the global setting** undoes that. Voice channels always show spaces, so they have none.
-- **Letter case:** unchanged, title case or each word capitalized.
+- **Letter case:** follow the global letter case, the default, or pick another for this kind of channel.
 
 Announcement and stage channels follow the global settings.
 

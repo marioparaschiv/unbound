@@ -2,8 +2,9 @@ import { useSetting } from '@unbound-app/settings';
 import { messages } from '@unbound-app/i18n';
 import { ui } from '@unbound-app/api';
 
-import type { Casing, ChannelTransforms, CleanSetting, SectionKey } from '~/lib/transform';
+import type { CasingSetting, ChannelTransforms, CleanSetting, SectionKey } from '~/lib/transform';
 
+import { casingOptions } from './casing-options';
 import { cleanOptions } from './clean-options';
 import { HyphenRows } from './hyphen-rows';
 
@@ -48,20 +49,8 @@ export function TransformPage({ section, value, onChange }: TransformPageProps) 
 			<ui.RadioRow
 				title={messages.CASING}
 				value={value.casing}
-				options={[
-					{ value: 'none', label: messages.CASING_NONE },
-					{
-						value: 'title',
-						label: messages.CASING_TITLE,
-						subLabel: messages.CASING_TITLE_SUBTITLE,
-					},
-					{
-						value: 'capitalize',
-						label: messages.CASING_CAPITALIZE,
-						subLabel: messages.CASING_CAPITALIZE_SUBTITLE,
-					},
-				]}
-				onChange={(casing) => onChange({ casing: casing as Casing })}
+				options={[{ value: 'global', label: messages.CASING_GLOBAL }, ...casingOptions()]}
+				onChange={(casing) => onChange({ casing: casing as CasingSetting })}
 			/>
 		</ui.Page>
 	);

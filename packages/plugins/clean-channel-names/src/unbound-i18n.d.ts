@@ -47,8 +47,8 @@ declare module '@unbound-app/i18n' {
 		readonly GROUP_DM: string;
 		/** Cleaning */
 		readonly CLEAN: string;
-		/** Each kind of channel follows it, unless its own settings choose another. */
-		readonly CLEAN_DESCRIPTION: string;
+		/** Each kind of channel follows this setting, unless its own settings choose otherwise. */
+		readonly GLOBAL_DESCRIPTION: string;
 		/** Follow the global cleaning */
 		readonly CLEAN_GLOBAL: string;
 		/** Simple */
@@ -77,6 +77,8 @@ declare module '@unbound-app/i18n' {
 		readonly HYPHENS_DASHES: string;
 		/** Letter case */
 		readonly CASING: string;
+		/** Follow the global letter case */
+		readonly CASING_GLOBAL: string;
 		/** Unchanged */
 		readonly CASING_NONE: string;
 		/** Title case */

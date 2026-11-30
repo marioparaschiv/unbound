@@ -4,8 +4,9 @@ import { settings, useSetting } from '@unbound-app/settings';
 import { messages } from '@unbound-app/i18n';
 import { ui } from '@unbound-app/api';
 
-import { CHANNEL_TYPE_KEYS, type CleanMode, type SectionKey } from '~/lib/transform';
+import { CHANNEL_TYPE_KEYS, type Casing, type CleanMode, type SectionKey } from '~/lib/transform';
 import { TransformPage } from '~/components/transform-page';
+import { casingOptions } from '~/components/casing-options';
 import { cleanOptions } from '~/components/clean-options';
 import { SectionRows } from '~/components/section-rows';
 import { ServerList } from '~/components/server-list';
@@ -27,12 +28,13 @@ function SettingsPanel() {
 	const kept = useSetting('kept');
 	const keptCharacters = useSetting('keptCharacters');
 	const clean = useSetting('clean');
+	const casing = useSetting('casing');
 
 	return (
 		<ui.Page>
 			<ui.RadioRow
 				title={messages.CLEAN}
-				description={messages.CLEAN_DESCRIPTION}
+				description={messages.GLOBAL_DESCRIPTION}
 				value={clean}
 				options={cleanOptions()}
 				onChange={(next) => {
@@ -57,6 +59,15 @@ function SettingsPanel() {
 					}}
 				/>
 			</ui.Section>
+			<ui.RadioRow
+				title={messages.CASING}
+				description={messages.GLOBAL_DESCRIPTION}
+				value={casing}
+				options={casingOptions()}
+				onChange={(next) => {
+					settings.casing = next as Casing;
+				}}
+			/>
 			<SectionRows
 				title={messages.CHANNEL_KINDS}
 				keys={Object.values(CHANNEL_TYPE_KEYS)}

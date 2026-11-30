@@ -6,7 +6,7 @@
 
 - Each kind of channel, such as text channels, categories, threads and group DMs, has its own settings: how names are cleaned, what dashes become and how they are capitalized.
 - An advanced cleaning, from Channel Polish, turns fancy letters into plain ones while keeping emoji and the separators you choose. Pick it for every channel at once, or for some kinds of channel only.
-- Names can be shown in title case or with each word capitalized.
+- Names can be shown in title case or with each word capitalized, for every channel at once or for some kinds of channel only.
 - Servers can have their own settings, or show their original names.
 
 ## [1.0.5] - 2026-11-26

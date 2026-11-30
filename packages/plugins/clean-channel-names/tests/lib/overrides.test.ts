@@ -85,6 +85,15 @@ describe('server overrides', () => {
 		await stopPlugin();
 	});
 
+	test('follows the global letter case while the server follows it', async () => {
+		await start();
+		addServer('100');
+		settings.casing = 'capitalize';
+
+		expect(here.name).toBe('General Chat');
+		await stopPlugin();
+	});
+
 	test('follows Dashes as spaces while the server follows it', async () => {
 		await start();
 		addServer('100');

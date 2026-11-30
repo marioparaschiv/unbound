@@ -149,8 +149,8 @@ function resolveSpaces(hyphens: HyphenMode, type: number | undefined): boolean {
  * @description Picks the transforms of a channel: its server's override when it has one, else the global settings.
  * @param type The channel's Discord type.
  * @param guildId The channel's server; none for a DM.
- * @returns The transforms, with the global cleaning, characters to keep and Dashes as spaces filled in where the kind of
- * channel follows them, or `undefined` when the server shows its names unchanged.
+ * @returns The transforms, with the global cleaning, characters to keep, Dashes as spaces and letter case filled in where
+ * the kind of channel follows them, or `undefined` when the server shows its names unchanged.
  */
 export function resolveTransforms(
 	type: number | undefined,
@@ -173,6 +173,6 @@ export function resolveTransforms(
 		clean: own.clean === 'global' ? settings.clean : own.clean,
 		keptCharacters: own.keptCharacters.trim() || settings.keptCharacters,
 		spaces: resolveSpaces(own.hyphens, type),
-		casing: own.casing,
+		casing: own.casing === 'global' ? settings.casing : own.casing,
 	};
 }

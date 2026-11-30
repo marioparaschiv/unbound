@@ -18,6 +18,17 @@ export default defineSettings({
 		},
 	}),
 	// The list every section's advanced cleaning follows while its own is empty.
+	// The letter case every section follows while it is set to follow it.
+	casing: setting.choice({
+		default: 'none',
+		title: 'CASING',
+		displayAs: 'radio',
+		options: {
+			none: 'CASING_NONE',
+			title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
+			capitalize: { title: 'CASING_CAPITALIZE', subtitle: 'CASING_CAPITALIZE_SUBTITLE' },
+		},
+	}),
 	keptCharacters: setting.string({
 		default: '│, ┃, ・, ︙',
 		title: 'KEPT_CHARACTERS',
@@ -49,10 +60,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -89,10 +101,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -129,10 +142,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -169,10 +183,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -209,10 +224,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -249,10 +265,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -289,10 +306,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -329,10 +347,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {
@@ -369,10 +388,11 @@ export default defineSettings({
 				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
-				default: 'none',
+				default: 'global',
 				title: 'CASING',
 				displayAs: 'radio',
 				options: {
+					global: 'CASING_GLOBAL',
 					none: 'CASING_NONE',
 					title: { title: 'CASING_TITLE', subtitle: 'CASING_TITLE_SUBTITLE' },
 					capitalize: {

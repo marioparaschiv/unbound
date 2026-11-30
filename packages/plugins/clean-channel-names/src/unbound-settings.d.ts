@@ -143,6 +143,10 @@ declare module '@unbound-app/settings' {
 		 */
 		clean: "simple" | "advanced" | "off";
 		/**
+		 * Letter case
+		 */
+		casing: "none" | "title" | "capitalize";
+		/**
 		 * Characters to keep
 		 *
 		 * Characters the advanced cleaning never removes, separated by commas.
@@ -166,7 +170,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Voice channels
@@ -186,7 +190,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Forums
@@ -206,7 +210,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Media channels
@@ -226,7 +230,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Categories
@@ -246,7 +250,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Announcement threads
@@ -266,7 +270,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Public threads
@@ -286,7 +290,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Private threads
@@ -306,7 +310,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 		/**
 		 * Group DMs
@@ -326,7 +330,7 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Letter case
 			 */
-			casing: "none" | "title" | "capitalize";
+			casing: "global" | "none" | "title" | "capitalize";
 		};
 	};
 
@@ -343,6 +347,10 @@ declare module '@unbound-app/settings' {
 		 * Cleaning
 		 */
 		"clean": "simple" | "advanced" | "off";
+		/**
+		 * Letter case
+		 */
+		"casing": "none" | "title" | "capitalize";
 		/**
 		 * Characters to keep
 		 *
@@ -367,7 +375,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"guildText.casing": "none" | "title" | "capitalize";
+		"guildText.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Voice channels
 		 */
@@ -386,7 +394,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"guildVoice.casing": "none" | "title" | "capitalize";
+		"guildVoice.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Forums
 		 */
@@ -405,7 +413,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"guildForum.casing": "none" | "title" | "capitalize";
+		"guildForum.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Media channels
 		 */
@@ -424,7 +432,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"mediaChannel.casing": "none" | "title" | "capitalize";
+		"mediaChannel.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Categories
 		 */
@@ -443,7 +451,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"guildCategory.casing": "none" | "title" | "capitalize";
+		"guildCategory.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Announcement threads
 		 */
@@ -462,7 +470,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"announcementThread.casing": "none" | "title" | "capitalize";
+		"announcementThread.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Public threads
 		 */
@@ -481,7 +489,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"publicThread.casing": "none" | "title" | "capitalize";
+		"publicThread.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Private threads
 		 */
@@ -500,7 +508,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"privateThread.casing": "none" | "title" | "capitalize";
+		"privateThread.casing": "global" | "none" | "title" | "capitalize";
 		/**
 		 * Group DMs
 		 */
@@ -519,7 +527,7 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Letter case
 		 */
-		"groupDm.casing": "none" | "title" | "capitalize";
+		"groupDm.casing": "global" | "none" | "title" | "capitalize";
 	};
 
 	/** Every setting and section by its dot-separated key; buttons and notices are not settings. */
