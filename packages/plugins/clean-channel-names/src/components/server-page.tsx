@@ -22,6 +22,7 @@ function ServerTransformPage({ guildId, section }: { guildId: string; section: S
 
 	return (
 		<TransformPage
+			section={section}
 			value={serverTransforms(override, section)}
 			onChange={(changes) => setServerTransforms(guildId, section, changes)}
 		/>

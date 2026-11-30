@@ -139,6 +139,10 @@ declare module '@unbound-app/settings' {
 		spaces: boolean;
 		kept: string;
 		/**
+		 * Cleaning
+		 */
+		clean: "simple" | "advanced" | "off";
+		/**
 		 * Characters to keep
 		 *
 		 * Characters the advanced cleaning never removes, separated by commas.
@@ -151,16 +155,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -174,16 +175,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -197,16 +195,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -220,16 +215,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -243,16 +235,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -266,16 +255,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -289,16 +275,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -312,16 +295,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -335,16 +315,13 @@ declare module '@unbound-app/settings' {
 			/**
 			 * Cleaning
 			 */
-			clean: "simple" | "advanced" | "off";
+			clean: "global" | "simple" | "advanced" | "off";
 			/**
 			 * Own characters to keep
 			 *
 			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
-			/**
-			 * Dashes between words
-			 */
 			hyphens: "global" | "spaces" | "dashes";
 			/**
 			 * Letter case
@@ -363,6 +340,10 @@ declare module '@unbound-app/settings' {
 		"spaces": boolean;
 		"kept": string;
 		/**
+		 * Cleaning
+		 */
+		"clean": "simple" | "advanced" | "off";
+		/**
 		 * Characters to keep
 		 *
 		 * Characters the advanced cleaning never removes, separated by commas.
@@ -375,16 +356,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"guildText.clean": "simple" | "advanced" | "off";
+		"guildText.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildText.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"guildText.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -397,16 +375,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"guildVoice.clean": "simple" | "advanced" | "off";
+		"guildVoice.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildVoice.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"guildVoice.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -419,16 +394,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"guildForum.clean": "simple" | "advanced" | "off";
+		"guildForum.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildForum.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"guildForum.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -441,16 +413,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"mediaChannel.clean": "simple" | "advanced" | "off";
+		"mediaChannel.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"mediaChannel.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"mediaChannel.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -463,16 +432,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"guildCategory.clean": "simple" | "advanced" | "off";
+		"guildCategory.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildCategory.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"guildCategory.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -485,16 +451,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"announcementThread.clean": "simple" | "advanced" | "off";
+		"announcementThread.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"announcementThread.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"announcementThread.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -507,16 +470,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"publicThread.clean": "simple" | "advanced" | "off";
+		"publicThread.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"publicThread.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"publicThread.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -529,16 +489,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"privateThread.clean": "simple" | "advanced" | "off";
+		"privateThread.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"privateThread.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"privateThread.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case
@@ -551,16 +508,13 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Cleaning
 		 */
-		"groupDm.clean": "simple" | "advanced" | "off";
+		"groupDm.clean": "global" | "simple" | "advanced" | "off";
 		/**
 		 * Own characters to keep
 		 *
 		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"groupDm.keptCharacters": string;
-		/**
-		 * Dashes between words
-		 */
 		"groupDm.hyphens": "global" | "spaces" | "dashes";
 		/**
 		 * Letter case

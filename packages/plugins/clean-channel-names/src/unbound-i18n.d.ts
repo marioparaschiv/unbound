@@ -47,6 +47,10 @@ declare module '@unbound-app/i18n' {
 		readonly GROUP_DM: string;
 		/** Cleaning */
 		readonly CLEAN: string;
+		/** Each kind of channel follows it, unless its own settings choose another. */
+		readonly CLEAN_DESCRIPTION: string;
+		/** Follow the global cleaning */
+		readonly CLEAN_GLOBAL: string;
 		/** Simple */
 		readonly CLEAN_SIMPLE: string;
 		/** Remove emoji and decorative separators, and turn fancy letters into plain ones. */
@@ -63,14 +67,12 @@ declare module '@unbound-app/i18n' {
 		readonly KEPT_CHARACTERS_OVERRIDE: string;
 		/** Replaces the global list here. Leave empty to use the global list. */
 		readonly KEPT_CHARACTERS_OVERRIDE_SUBTITLE: string;
-		/** Dashes between words */
-		readonly HYPHENS: string;
-		/** Follow Dashes as spaces */
-		readonly HYPHENS_GLOBAL: string;
-		/** Voice channels always show spaces. */
-		readonly HYPHENS_GLOBAL_SUBTITLE: string;
-		/** Spaces */
-		readonly HYPHENS_SPACES: string;
+		/** Follows the global setting. */
+		readonly HYPHENS_FOLLOWS: string;
+		/** Replaces the global setting here. */
+		readonly HYPHENS_OVERRIDES: string;
+		/** Follow the global setting */
+		readonly HYPHENS_RESET: string;
 		/** Dashes */
 		readonly HYPHENS_DASHES: string;
 		/** Letter case */

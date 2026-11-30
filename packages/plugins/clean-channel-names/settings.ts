@@ -6,6 +6,17 @@ import { defineSettings, setting } from '@unbound-app/settings/schema';
 export default defineSettings({
 	spaces: setting.boolean({ default: true, title: 'SPACES', subtitle: 'SPACES_SUBTITLE' }),
 	kept: setting.string({ default: '', hidden: true }),
+	// The cleaning every section follows while it is set to follow it.
+	clean: setting.choice({
+		default: 'simple',
+		title: 'CLEAN',
+		displayAs: 'radio',
+		options: {
+			simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
+			advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
+			off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
+		},
+	}),
 	// The list every section's advanced cleaning follows while its own is empty.
 	keptCharacters: setting.string({
 		default: '│, ┃, ・, ︙',
@@ -16,10 +27,11 @@ export default defineSettings({
 		{ title: 'GUILD_TEXT', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -30,15 +42,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -59,10 +67,11 @@ export default defineSettings({
 		{ title: 'GUILD_VOICE', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -73,15 +82,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -102,10 +107,11 @@ export default defineSettings({
 		{ title: 'GUILD_FORUM', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -116,15 +122,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -145,10 +147,11 @@ export default defineSettings({
 		{ title: 'MEDIA_CHANNEL', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -159,15 +162,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -188,10 +187,11 @@ export default defineSettings({
 		{ title: 'GUILD_CATEGORY', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -202,15 +202,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -231,10 +227,11 @@ export default defineSettings({
 		{ title: 'ANNOUNCEMENT_THREAD', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -245,15 +242,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -274,10 +267,11 @@ export default defineSettings({
 		{ title: 'PUBLIC_THREAD', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -288,15 +282,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -317,10 +307,11 @@ export default defineSettings({
 		{ title: 'PRIVATE_THREAD', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -331,15 +322,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',
@@ -360,10 +347,11 @@ export default defineSettings({
 		{ title: 'GROUP_DM', displayAs: 'collapsible' },
 		{
 			clean: setting.choice({
-				default: 'simple',
+				default: 'global',
 				title: 'CLEAN',
 				displayAs: 'radio',
 				options: {
+					global: 'CLEAN_GLOBAL',
 					simple: { title: 'CLEAN_SIMPLE', subtitle: 'CLEAN_SIMPLE_SUBTITLE' },
 					advanced: { title: 'CLEAN_ADVANCED', subtitle: 'CLEAN_ADVANCED_SUBTITLE' },
 					off: { title: 'CLEAN_OFF', subtitle: 'CLEAN_OFF_SUBTITLE' },
@@ -374,15 +362,11 @@ export default defineSettings({
 				title: 'KEPT_CHARACTERS_OVERRIDE',
 				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
+			// Drawn as a switch that overrides Dashes as spaces once changed.
 			hyphens: setting.choice({
 				default: 'global',
-				title: 'HYPHENS',
-				displayAs: 'radio',
-				options: {
-					global: { title: 'HYPHENS_GLOBAL', subtitle: 'HYPHENS_GLOBAL_SUBTITLE' },
-					spaces: 'HYPHENS_SPACES',
-					dashes: 'HYPHENS_DASHES',
-				},
+				hidden: true,
+				options: { global: 'HYPHENS_FOLLOWS', spaces: 'SPACES', dashes: 'HYPHENS_DASHES' },
 			}),
 			casing: setting.choice({
 				default: 'none',

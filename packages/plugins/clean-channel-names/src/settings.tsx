@@ -4,8 +4,9 @@ import { settings, useSetting } from '@unbound-app/settings';
 import { messages } from '@unbound-app/i18n';
 import { ui } from '@unbound-app/api';
 
-import { CHANNEL_TYPE_KEYS, type SectionKey } from '~/lib/transform';
+import { CHANNEL_TYPE_KEYS, type CleanMode, type SectionKey } from '~/lib/transform';
 import { TransformPage } from '~/components/transform-page';
+import { cleanOptions } from '~/components/clean-options';
 import { SectionRows } from '~/components/section-rows';
 import { ServerList } from '~/components/server-list';
 
@@ -14,6 +15,7 @@ function GlobalTransformPage({ section }: { section: SectionKey }) {
 
 	return (
 		<TransformPage
+			section={section}
 			value={value}
 			onChange={(changes) => Object.assign(settings[section], changes)}
 		/>
@@ -24,9 +26,19 @@ function SettingsPanel() {
 	const spaces = useSetting('spaces');
 	const kept = useSetting('kept');
 	const keptCharacters = useSetting('keptCharacters');
+	const clean = useSetting('clean');
 
 	return (
 		<ui.Page>
+			<ui.RadioRow
+				title={messages.CLEAN}
+				description={messages.CLEAN_DESCRIPTION}
+				value={clean}
+				options={cleanOptions()}
+				onChange={(next) => {
+					settings.clean = next as CleanMode;
+				}}
+			/>
 			<ui.Section>
 				<ui.SwitchRow
 					label={messages.SPACES}

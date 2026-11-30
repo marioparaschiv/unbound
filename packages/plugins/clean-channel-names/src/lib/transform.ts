@@ -4,7 +4,10 @@ import { cleanChannelName } from './clean';
 /** How fancy characters go: the simple cleaning, the advanced one, or none. */
 export type CleanMode = 'simple' | 'advanced' | 'off';
 
-/** What dashes between words become: what Dashes as spaces says, spaces, or dashes. */
+/** The cleaning of one kind of channel: the global cleaning, or its own. */
+export type CleanSetting = 'global' | CleanMode;
+
+/** What dashes between words become: what Dashes as spaces says, or its override, spaces or dashes. */
 export type HyphenMode = 'global' | 'spaces' | 'dashes';
 
 /** How names are capitalized. */
@@ -12,7 +15,7 @@ export type Casing = 'none' | 'title' | 'capitalize';
 
 /** The settings of one kind of channel, global or of a server. */
 export type ChannelTransforms = {
-	clean: CleanMode;
+	clean: CleanSetting;
 	/** The characters the advanced cleaning keeps; an empty list follows the global one. */
 	keptCharacters: string;
 	hyphens: HyphenMode;
@@ -31,7 +34,7 @@ export type NameTransforms = {
 
 /** The settings of the channel types that have no section, such as announcement and stage channels. */
 export const DEFAULT_TRANSFORMS: ChannelTransforms = {
-	clean: 'simple',
+	clean: 'global',
 	keptCharacters: '',
 	hyphens: 'global',
 	casing: 'none',

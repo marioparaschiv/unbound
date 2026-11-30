@@ -94,10 +94,73 @@ describe('channel names', () => {
 		channels.getChannel('2');
 		settings.guildText.clean = 'advanced';
 		settings.guildText.casing = 'capitalize';
-		settings.guildVoice.hyphens = 'dashes';
+		settings.guildText.hyphens = 'dashes';
 
-		expect(text.name).toBe('💬┃General Chat');
-		expect(voice.name).toBe('lounge-room');
+		expect(text.name).toBe('💬┃General-Chat');
+		await stopPlugin();
+	});
+
+	test('overrides Dashes as spaces for one kind of channel', async () => {
+		settings.spaces = false;
+		settings.guildCategory.hyphens = 'spaces';
+		await startPlugin();
+		const { channels } = await read();
+
+		channels.getChannel('1');
+		expect(text.name).toBe('general-chat');
+
+		text.type = 4;
+		settings.spaces = true;
+		settings.guildCategory.hyphens = 'dashes';
+		expect(text.name).toBe('general-chat');
+
+		settings.guildCategory.hyphens = 'global';
+		expect(text.name).toBe('general chat');
+		await stopPlugin();
+	});
+
+	test('always shows spaces in voice channels', async () => {
+		settings.spaces = false;
+		settings.guildVoice.hyphens = 'dashes';
+		await startPlugin();
+		const { channels } = await read();
+
+		expect(channels.getChannel('2').name).toBe('lounge room');
+		await stopPlugin();
+	});
+
+	test('applies the global cleaning to every kind of channel, live', async () => {
+		await startPlugin();
+		const { channels } = await read();
+
+		channels.getChannel('1');
+		channels.getChannel('2');
+		settings.clean = 'advanced';
+
+		expect(text.name).toBe('💬┃general chat');
+		expect(voice.name).toBe('lounge room');
+		await stopPlugin();
+	});
+
+	test('prefers the cleaning of the kind of channel to the global one', async () => {
+		settings.clean = 'off';
+		settings.guildText.clean = 'simple';
+		await startPlugin();
+		const { channels } = await read();
+
+		expect(channels.getChannel('1').name).toBe('general chat');
+		expect(channels.getChannel('2').name).toBe('ｌｏｕｎｇｅ room');
+		await stopPlugin();
+	});
+
+	// 5 is an announcement channel, which has no settings.
+	test('gives the global cleaning to the kinds of channel without settings', async () => {
+		text.type = 5;
+		settings.clean = 'advanced';
+		await startPlugin();
+		const { channels } = await read();
+
+		expect(channels.getChannel('1').name).toBe('💬┃general chat');
 		await stopPlugin();
 	});
 

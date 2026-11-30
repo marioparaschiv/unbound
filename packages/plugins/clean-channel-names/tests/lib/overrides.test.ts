@@ -75,6 +75,16 @@ describe('server overrides', () => {
 		await stopPlugin();
 	});
 
+	test('follows the global cleaning while the server follows it', async () => {
+		await start();
+		addServer('100');
+		setServerTransforms('100', 'guildVoice', { clean: 'off' });
+		settings.clean = 'advanced';
+
+		expect(here.name).toBe('💬┃general chat');
+		await stopPlugin();
+	});
+
 	test('follows Dashes as spaces while the server follows it', async () => {
 		await start();
 		addServer('100');
