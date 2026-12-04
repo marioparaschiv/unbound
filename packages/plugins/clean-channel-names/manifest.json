@@ -25,5 +25,12 @@
 		"min": "1.0.0"
 	},
 	"icon": "TextIcon",
-	"main": "index.tsx"
+	"main": "index.tsx",
+	"bytecode": {
+		"98": "ce03f80e03ecea9e1ada1869b0adeddc48c4553075a27b964e3ed4f91c327dcfe4949c39ca786bc3cf384b7b883a43fb8b3af782e32c54ecdded48d4bac42d3c"
+	},
+	"signature": {
+		"version": 1,
+		"ed25519": "VDmXaH/7Da0YZO3UbmHx0xrMgA9iJBZek34LEmUJyvblN4OF+qR92/Os0ypPz6ElITOPEtQo70av7306E6KvDQ=="
+	}
 }
