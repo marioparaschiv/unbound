@@ -49,6 +49,7 @@ const REGION_CURRENCIES: Record<string, string> = {
 	PH: 'PHP',
 	PL: 'PLN',
 	RO: 'RON',
+	SA: 'SAR',
 	SE: 'SEK',
 	SG: 'SGD',
 	TH: 'THB',

@@ -8,6 +8,7 @@ describe("the reader's currency", () => {
 		expect(currencyForLocale('en-GB')).toBe('GBP');
 		expect(currencyForLocale('en_AU')).toBe('AUD');
 		expect(currencyForLocale('zh-Hans-CN')).toBe('CNY');
+		expect(currencyForLocale('ar-SA')).toBe('SAR');
 		expect(currencyForLocale('en')).toBe('USD');
 	});
 });

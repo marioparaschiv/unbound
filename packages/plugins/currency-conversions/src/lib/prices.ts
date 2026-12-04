@@ -25,6 +25,7 @@ export const CURRENCIES = [
 	'PHP',
 	'PLN',
 	'RON',
+	'SAR',
 	'SEK',
 	'SGD',
 	'THB',

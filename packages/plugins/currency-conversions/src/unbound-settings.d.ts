@@ -134,9 +134,9 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Convert to
 		 *
-		 * Prices in other currencies get an approximate amount in this one, at the European Central Bank's latest rates.
+		 * Prices in other currencies get an approximate amount in this one, at Frankfurter's latest rates.
 		 */
-		currency: "auto" | "AUD" | "BRL" | "CAD" | "CHF" | "CNY" | "CZK" | "DKK" | "EUR" | "GBP" | "HKD" | "HUF" | "IDR" | "ILS" | "INR" | "ISK" | "JPY" | "KRW" | "MXN" | "MYR" | "NOK" | "NZD" | "PHP" | "PLN" | "RON" | "SEK" | "SGD" | "THB" | "TRY" | "USD" | "ZAR";
+		currency: "auto" | "AUD" | "BRL" | "CAD" | "CHF" | "CNY" | "CZK" | "DKK" | "EUR" | "GBP" | "HKD" | "HUF" | "IDR" | "ILS" | "INR" | "ISK" | "JPY" | "KRW" | "MXN" | "MYR" | "NOK" | "NZD" | "PHP" | "PLN" | "RON" | "SAR" | "SEK" | "SGD" | "THB" | "TRY" | "USD" | "ZAR";
 	};
 
 	/** Each setting and section by its dot-separated key. */
@@ -144,9 +144,9 @@ declare module '@unbound-app/settings' {
 		/**
 		 * Convert to
 		 *
-		 * Prices in other currencies get an approximate amount in this one, at the European Central Bank's latest rates.
+		 * Prices in other currencies get an approximate amount in this one, at Frankfurter's latest rates.
 		 */
-		"currency": "auto" | "AUD" | "BRL" | "CAD" | "CHF" | "CNY" | "CZK" | "DKK" | "EUR" | "GBP" | "HKD" | "HUF" | "IDR" | "ILS" | "INR" | "ISK" | "JPY" | "KRW" | "MXN" | "MYR" | "NOK" | "NZD" | "PHP" | "PLN" | "RON" | "SEK" | "SGD" | "THB" | "TRY" | "USD" | "ZAR";
+		"currency": "auto" | "AUD" | "BRL" | "CAD" | "CHF" | "CNY" | "CZK" | "DKK" | "EUR" | "GBP" | "HKD" | "HUF" | "IDR" | "ILS" | "INR" | "ISK" | "JPY" | "KRW" | "MXN" | "MYR" | "NOK" | "NZD" | "PHP" | "PLN" | "RON" | "SAR" | "SEK" | "SGD" | "THB" | "TRY" | "USD" | "ZAR";
 	};
 
 	/** Every setting and section by its dot-separated key; buttons and notices are not settings. */

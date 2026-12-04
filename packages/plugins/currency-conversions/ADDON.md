@@ -16,6 +16,6 @@ media:
 
 ## :gear: Settings
 
-- **Convert to**: your phone's region's currency, or any of the 30 currencies the European Central Bank publishes.
+- **Convert to**: your phone's region's currency, or any of the 31 supported currencies.
 
-Rates come from the European Central Bank through Frankfurter, refreshed at most twice a day. A plain `$` counts as US dollars.
+Rates come from Frankfurter, which blends reference rates from central banks worldwide, refreshed at most twice a day. A plain `$` counts as US dollars.

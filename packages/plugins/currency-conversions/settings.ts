@@ -32,6 +32,7 @@ export default defineSettings(
 				PHP: { title: 'CURRENCY_PHP' },
 				PLN: { title: 'CURRENCY_PLN' },
 				RON: { title: 'CURRENCY_RON' },
+				SAR: { title: 'CURRENCY_SAR' },
 				SEK: { title: 'CURRENCY_SEK' },
 				SGD: { title: 'CURRENCY_SGD' },
 				THB: { title: 'CURRENCY_THB' },
