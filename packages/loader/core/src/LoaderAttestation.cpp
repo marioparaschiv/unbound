@@ -145,6 +145,7 @@ static bool readSegment(std::string_view bytes, size_t command, size_t commandSi
         return false;
     }
 
+    layout.nameFields.push_back(command + 8);
     if (namesEqual(bytes, command + 8, "__LINKEDIT"))
     {
         layout.hasLinkedit      = true;
@@ -155,6 +156,8 @@ static bool readSegment(std::string_view bytes, size_t command, size_t commandSi
     size_t section = command + kSegmentCommandSize;
     for (uint32_t index = 0; index < *sectionCount; index++, section += kSectionHeaderSize)
     {
+        layout.nameFields.push_back(section);
+        layout.nameFields.push_back(section + 16);
         if (!namesEqual(bytes, section, "__attestation")
             || !namesEqual(bytes, section + 16, "__TEXT"))
         {
@@ -309,6 +312,20 @@ static bool zeroRange(std::string &data, size_t offset, size_t length)
 std::optional<std::string> canonicalDigest(std::string_view slice, const SliceLayout &layout)
 {
     std::string canonical(slice.substr(0, layout.boundary));
+    // A name ends at its first NUL (dyld semantics); roothide writes per-device bytes after it.
+    for (size_t field : layout.nameFields)
+    {
+        if (!fits(canonical, field, kNameLength))
+        {
+            return std::nullopt;
+        }
+
+        const size_t length = std::string_view(canonical.data() + field, kNameLength).find('\0');
+        if (length != std::string_view::npos)
+        {
+            std::memset(canonical.data() + field + length, 0, kNameLength - length);
+        }
+    }
     if (!zeroRange(canonical, layout.sectionOffset + kDigestOffset, crypto::kSHA256Bytes)
         || !zeroRange(canonical, layout.sectionOffset + kSignatureLengthOffset, 2)
         || !zeroRange(canonical, layout.sectionOffset + kSignatureOffset, kSignatureCapacity))
