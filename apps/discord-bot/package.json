@@ -33,7 +33,7 @@
 	},
 	"devDependencies": {
 		"@types/bun": "catalog:",
-		"drizzle-kit": "1.0.0-rc.5"
+		"drizzle-kit": "1.0.0-rc.6"
 	},
 	"peerDependencies": {
 		"typescript": "catalog:"
