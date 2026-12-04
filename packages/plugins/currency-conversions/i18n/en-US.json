@@ -1,7 +1,7 @@
 {
 	"CONVERSIONS": "Conversions",
 	"CONVERT_TO": "Convert to",
-	"CONVERT_TO_SUBTITLE": "Prices in other currencies get an approximate amount in this one, at the European Central Bank's latest rates.",
+	"CONVERT_TO_SUBTITLE": "Prices in other currencies get an approximate amount in this one, at Frankfurter's latest rates.",
 	"AUTO": "Automatic",
 	"AUTO_SUBTITLE": "The currency of your phone's region",
 	"CURRENCY_AUD": "Australian dollar (AUD)",
@@ -28,6 +28,7 @@
 	"CURRENCY_PHP": "Philippine peso (PHP)",
 	"CURRENCY_PLN": "Polish złoty (PLN)",
 	"CURRENCY_RON": "Romanian leu (RON)",
+	"CURRENCY_SAR": "Saudi riyal (SAR)",
 	"CURRENCY_SEK": "Swedish krona (SEK)",
 	"CURRENCY_SGD": "Singapore dollar (SGD)",
 	"CURRENCY_THB": "Thai baht (THB)",

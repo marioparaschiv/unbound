@@ -7,7 +7,7 @@ declare module '@unbound-app/i18n' {
 		readonly CONVERSIONS: string;
 		/** Convert to */
 		readonly CONVERT_TO: string;
-		/** Prices in other currencies get an approximate amount in this one, at the European Central Bank's latest rates. */
+		/** Prices in other currencies get an approximate amount in this one, at Frankfurter's latest rates. */
 		readonly CONVERT_TO_SUBTITLE: string;
 		/** Automatic */
 		readonly AUTO: string;
@@ -61,6 +61,8 @@ declare module '@unbound-app/i18n' {
 		readonly CURRENCY_PLN: string;
 		/** Romanian leu (RON) */
 		readonly CURRENCY_RON: string;
+		/** Saudi riyal (SAR) */
+		readonly CURRENCY_SAR: string;
 		/** Swedish krona (SEK) */
 		readonly CURRENCY_SEK: string;
 		/** Singapore dollar (SGD) */

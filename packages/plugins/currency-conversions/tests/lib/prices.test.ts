@@ -29,6 +29,13 @@ describe('finding prices', () => {
 		]);
 	});
 
+	test('reads Saudi riyal codes before and after the amount', () => {
+		expect(found('SAR 100 and 50 sar')).toEqual([
+			{ amount: 100, currency: 'SAR', match: 'SAR 100' },
+			{ amount: 50, currency: 'SAR', match: '50 sar' },
+		]);
+	});
+
 	test('reads thousands and shorthand', () => {
 		expect(found('$1,299.99')).toEqual([
 			{ amount: 1299.99, currency: 'USD', match: '$1,299.99' },
