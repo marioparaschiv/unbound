@@ -9,6 +9,7 @@ import io.github.libxposed.api.XposedInterface.ExceptionMode
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 import org.json.JSONObject
+import java.io.DataInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.util.zip.ZipFile
@@ -247,7 +248,7 @@ class Unbound : XposedModule() {
 
     private fun nativeLibraryPath(moduleInfo: ApplicationInfo, appInfo: ApplicationInfo): String {
         val installed = moduleInfo.nativeLibraryDir?.let { File(it, NATIVE_LIBRARY) }
-        if (installed?.isFile == true) return installed.absolutePath
+        if (installed?.isFile == true && matchesProcessBitness(installed)) return installed.absolutePath
 
         val apk = File(moduleInfo.sourceDir)
         val target = File(appInfo.dataDir, "code_cache/unbound/${apk.lastModified()}-${apk.length()}/$NATIVE_LIBRARY")
@@ -274,6 +275,18 @@ class Unbound : XposedModule() {
         }
         return target.absolutePath
     }
+
+    private fun matchesProcessBitness(library: File): Boolean = runCatching {
+        DataInputStream(library.inputStream()).use { input ->
+            val header = ByteArray(5)
+            input.readFully(header)
+            header[0] == 0x7f.toByte() &&
+                header[1] == 'E'.code.toByte() &&
+                header[2] == 'L'.code.toByte() &&
+                header[3] == 'F'.code.toByte() &&
+                header[4].toInt() == (if (Process.is64Bit()) 2 else 1)
+        }
+    }.getOrDefault(false)
 
     /** The ABIs Discord's process runs, best first: a 32-bit Discord on a 64-bit phone needs its 32-bit library. */
     private fun processAbis(): List<String> =
