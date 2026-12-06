@@ -36,6 +36,7 @@ export function createTagGradients(
 
 		const { objc, ui } = context.native;
 		const scope = ui.createScope();
+		const lifetime = new AbortController();
 		let reduceMotion = false;
 		let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -45,7 +46,10 @@ export function createTagGradients(
 		});
 
 		async function relayoutVisibleTags() {
-			const views = await findVisibleCells(objc, TAG_VIEW_CLASS);
+			const { signal } = lifetime;
+			const views = await findVisibleCells(objc, TAG_VIEW_CLASS, signal);
+
+			if (signal.aborted) return;
 
 			await Promise.all(views.map((view) => objc.invokeAsync(view, 'setNeedsLayout', [])));
 		}
@@ -57,14 +61,22 @@ export function createTagGradients(
 		}
 
 		function schedulePush() {
+			if (lifetime.signal.aborted) return;
+
 			timer ??= setTimeout(push, PUSH_DELAY_MS);
 		}
 
 		ui.call(installTagGradients, scope, settings())
 			.then((installed) => {
+				if (lifetime.signal.aborted) return;
+
 				if (!installed) {
 					logger.error('Skipped gradients, native classes not found.');
+					return;
 				}
+
+				// Visible tags may have finished layout before the hook was installed.
+				schedulePush();
 			})
 			.catch((error) => {
 				logger.error('Failed to install the gradient hooks:', error);
@@ -88,6 +100,7 @@ export function createTagGradients(
 		};
 
 		return () => {
+			lifetime.abort();
 			unsubscribe();
 			clearTimeout(timer);
 			problems = () => Promise.resolve([]);
