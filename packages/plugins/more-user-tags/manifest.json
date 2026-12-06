@@ -34,5 +34,35 @@
 	},
 	"icon": "UserPlusIcon",
 	"minNativeBridgeApi": "1.0.0",
-	"main": "index.tsx"
+	"main": "index.tsx",
+	"platforms": {
+		"ios": {
+			"capabilities": [
+				"native.objc.batch",
+				"native.objc.classes",
+				"native.objc.hooks",
+				"native.objc.invoke",
+				"native.objc.invokeAsync",
+				"native.objc.snapshot"
+			]
+		},
+		"android": {
+			"capabilities": [
+				"native.java.batch",
+				"native.java.classes",
+				"native.java.construct",
+				"native.java.fields",
+				"native.java.hooks",
+				"native.java.invoke",
+				"native.java.invokeAsync"
+			]
+		}
+	},
+	"bytecode": {
+		"98": "e2fef6f3aea8972821a0e493f1f4e9d3aceabb616ae92c552e30f1a7072770db2f5770983e017a05203006bf1950c168f72b8a01b3cd0cbac058addc62ca2c3c"
+	},
+	"signature": {
+		"version": 1,
+		"ed25519": "u5sxGCcKcQLEyWbnFqatIih8RR6K2Pkb5ybpNphenb3XV7kdvUMpE6HnaMvaRsTXz98nimNE6R7tDAz9vihGDQ=="
+	}
 }
