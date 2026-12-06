@@ -23,7 +23,6 @@ const SHEEN_STOPS: GradientStop[] = [
 const SHEEN_FROM = [0, 0.1, 0.2, 0.3, 0.4];
 const SHEEN_TO = [0.6, 0.7, 0.8, 0.9, 1];
 const MAX_COLORS = 256;
-const MAX_UNMATCHED = 128;
 const SWEEP_INTERVAL_MS = 500;
 const FOLLOWED_SELECTORS = [
 	'setFrame:',
@@ -79,14 +78,9 @@ type TagState = {
 	cgColors: Map<string, NativeObjectHandle>;
 	records: Map<string, TagRecord>;
 	updating: Set<string>;
-	unmatched: Map<string, Unmatched>;
-	tagView: NativeObjectHandle | null;
+	labelClass: NativeClassHandle;
+	hasAppearances: boolean;
 	sweptAt: number;
-};
-
-type Unmatched = {
-	label: NativeObjectHandle;
-	labelName: string;
 };
 
 type StateHolder = Record<typeof STATE_KEY, TagState | undefined>;
@@ -265,26 +259,6 @@ function labelNameOf(objc: NativeObjCBridge, label: NativeObjectHandle): string 
 	return typeof accessibilityLabel === 'string' ? accessibilityLabel : '';
 }
 
-function rememberUnmatched(
-	current: TagState,
-	id: string,
-	label: NativeObjectHandle,
-	labelName: string,
-) {
-	'worklet';
-
-	if (!labelName) {
-		return;
-	}
-
-	current.unmatched.delete(id);
-	current.unmatched.set(id, { label, labelName });
-
-	if (current.unmatched.size > MAX_UNMATCHED) {
-		current.unmatched.delete(current.unmatched.keys().next().value as string);
-	}
-}
-
 function readLabel(
 	current: TagState,
 	label: NativeObjectHandle,
@@ -292,14 +266,7 @@ function readLabel(
 ): Match | null {
 	'worklet';
 	const { objc } = current;
-	const text = objc.invoke(label, 'text', []);
-	const accessibilityLabel = objc.invoke(label, 'accessibilityLabel', []);
-	const labelName =
-		typeof text === 'string' && text.length > 0
-			? text
-			: typeof accessibilityLabel === 'string'
-				? accessibilityLabel
-				: '';
+	const labelName = labelNameOf(objc, label);
 
 	if (!labelName) {
 		return null;
@@ -602,12 +569,8 @@ function updateLabel(current: TagState, label: NativeObjectHandle) {
 				removeRecord(current, id, record);
 			}
 
-			rememberUnmatched(current, id, label, labelNameOf(objc, label));
-
 			return;
 		}
-
-		current.unmatched.delete(id);
 
 		if (
 			record &&
@@ -637,15 +600,6 @@ function updateLabel(current: TagState, label: NativeObjectHandle) {
 	}
 }
 
-function isInTagView(current: TagState, label: NativeObjectHandle): boolean {
-	'worklet';
-	const parent = current.objc.invoke(label, 'superview', []) as NativeObjectHandle | null;
-
-	return Boolean(
-		parent && current.tagView && current.objc.call(parent, 'isKindOfClass:', current.tagView),
-	);
-}
-
 function removeOrphanLayers(current: TagState, view: NativeObjectHandle) {
 	'worklet';
 	const { objc } = current;
@@ -671,13 +625,7 @@ function updateTagView(current: TagState, view: NativeObjectHandle) {
 	const subviews = current.objc.invoke(view, 'subviews', []);
 
 	for (const child of Array.isArray(subviews) ? subviews : []) {
-		if (
-			current.objc.call(
-				child as NativeObjectHandle,
-				'isKindOfClass:',
-				current.objc.getClass(LABEL_CLASS),
-			)
-		) {
+		if (current.objc.call(child as NativeObjectHandle, 'isKindOfClass:', current.labelClass)) {
 			updateLabel(current, child as NativeObjectHandle);
 		}
 	}
@@ -705,26 +653,24 @@ function clearReusedCell(current: TagState, cell: NativeObjectHandle) {
 	}
 }
 
-function hasAppearances(current: TagState): boolean {
-	'worklet';
-
-	return Object.keys(current.settings.appearances).length > 0;
-}
-
 /**
- * @description Paints role gradients behind Discord's native user tags from hooks that run on the UI thread, in the same pass that sets the tag's text or color, so a tag is never drawn flat first.
+ * @description Paints role gradients during message tag layout without running gradient work in ordinary label setters.
  * @param scope The plugin's UI scope.
  * @param settings The gradients per label and color, and whether to skip the holographic sheen.
  * @returns Whether the native classes were found.
  */
 export function installTagGradients(scope: NativeUIScope, settings: TagSettings): boolean {
 	'worklet';
-	const objc = scope.objc as NativeObjCBridge;
+	const { objc } = scope;
+
+	if (!objc) return false;
+
 	const UIColor = objc.getClass('UIColor');
 	const NSArray = objc.getClass('NSArray');
 	const CAGradientLayer = objc.getClass('CAGradientLayer');
+	const labelClass = objc.getClass(LABEL_CLASS);
 
-	if (!UIColor || !NSArray || !CAGradientLayer || !objc.getClass(LABEL_CLASS)) {
+	if (!UIColor || !NSArray || !CAGradientLayer || !labelClass || !objc.getClass(TAG_VIEW_CLASS)) {
 		return false;
 	}
 
@@ -742,44 +688,25 @@ export function installTagGradients(scope: NativeUIScope, settings: TagSettings)
 		cgColors: new Map(),
 		records: new Map(),
 		updating: new Set(),
-		unmatched: new Map(),
-		tagView: objc.getClass(TAG_VIEW_CLASS),
+		labelClass,
+		hasAppearances: Object.keys(settings.appearances).length > 0,
 		sweptAt: 0,
 	};
 
 	holder()[STATE_KEY] = current;
 
-	const onLabel = ({ self }: { self: NativeObjectHandle }) => {
-		if (!isInTagView(current, self)) {
-			return;
-		}
-
-		if (hasAppearances(current)) {
-			updateLabel(current, self);
-
-			return;
-		}
-
-		try {
-			rememberUnmatched(current, keyOf(objc, self), self, labelNameOf(objc, self));
-		} catch (error) {
-			reportWorkletError('More User Tags', error);
-		}
-	};
-
-	objc.hook(LABEL_CLASS, 'setText:', { after: onLabel });
-	objc.hook(LABEL_CLASS, 'setBackgroundColor:', { after: onLabel });
 	followLabels(current);
 
-	if (objc.getClass(TAG_VIEW_CLASS)) {
-		objc.hook(TAG_VIEW_CLASS, 'layoutSubviews', {
-			after: ({ self }) => {
-				if (hasAppearances(current)) {
-					updateTagView(current, self);
-				}
-			},
-		});
-	}
+	objc.hook(TAG_VIEW_CLASS, 'layoutSubviews', {
+		after: ({ self }) => {
+			if (!current.hasAppearances) return;
+			try {
+				updateTagView(current, self);
+			} catch (error) {
+				reportWorkletError('More User Tags', error);
+			}
+		},
+	});
 
 	if (objc.getClass(CELL_CLASS)) {
 		objc.hook(CELL_CLASS, 'prepareForReuse', {
@@ -791,7 +718,7 @@ export function installTagGradients(scope: NativeUIScope, settings: TagSettings)
 }
 
 /**
- * @description Replaces the gradients, repaints the tags it painted, and paints the tags it saw before their gradient was known, in the same pass.
+ * @description Repaints tracked tags; visible tags not yet tracked are discovered on layout.
  * @param settings The gradients per label and color, and whether to skip the holographic sheen.
  */
 export function setTagSettings(settings: TagSettings) {
@@ -803,19 +730,10 @@ export function setTagSettings(settings: TagSettings) {
 	}
 
 	current.settings = settings;
+	current.hasAppearances = Object.keys(settings.appearances).length > 0;
 
 	for (const record of [...current.records.values()]) {
 		updateLabel(current, record.label);
-	}
-
-	const names = Object.keys(settings.appearances);
-
-	for (const entry of [...current.unmatched.values()]) {
-		const prefix = gradientKey(entry.labelName, '');
-
-		if (names.some((name) => name.startsWith(prefix))) {
-			updateLabel(current, entry.label);
-		}
 	}
 }
 

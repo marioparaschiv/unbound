@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.4] - 2026-12-06
+
+### Fixed
+
+- On iOS, gradient tags update during tag layout instead of intercepting text and background-color changes across Discord, reducing UI stalls.
+
 ## [1.4.3] - 2026-11-28
 
 ### Fixed
