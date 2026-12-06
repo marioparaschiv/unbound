@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- `/hiddenchannels` privately counts hidden channels by visible category using the placeholders Discord provides
+
 ## [1.0.2] - 2026-11-24
 
 ### Fixed
