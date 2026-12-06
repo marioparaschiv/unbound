@@ -27,7 +27,7 @@
 	},
 	"devDependencies": {
 		"@types/bun": "catalog:",
-		"tsdown": "^0.23.7"
+		"tsdown": "^0.23.8"
 	},
 	"peerDependencies": {
 		"typescript": "catalog:"
