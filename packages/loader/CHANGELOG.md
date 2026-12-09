@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.3](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.2...loader-v1.13.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **loader:** keep Android Discord on React Native ([#2542](https://github.com/marioparaschiv/unbound/issues/2542)) ([274d81b](https://github.com/marioparaschiv/unbound/commit/274d81b5e502beb9fff86414649060a420fa43aa))
+
 ## [1.13.2](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.1...loader-v1.13.2) (2026-12-07)
 
 
