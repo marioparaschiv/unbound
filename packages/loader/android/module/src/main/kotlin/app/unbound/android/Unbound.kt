@@ -51,6 +51,8 @@ class Unbound : XposedModule() {
     private fun initialize(param: PackageReadyParam) {
         val moduleInfo = moduleApplicationInfo
         val appInfo = param.applicationInfo
+        runCatching { LaunchClient.pinReactNative(appInfo.dataDir) }
+            .onFailure { Logger.error(LogCategory.DEFAULT, "Failed to pin Discord's launch client", it) }
         NativeJava.useClassLoader(param.classLoader)
         installHookBridge()
         runCatching { ReactSurfaces.install(this, param.classLoader) }

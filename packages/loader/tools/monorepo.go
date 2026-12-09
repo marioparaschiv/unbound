@@ -49,6 +49,12 @@ func runPlatform(args []string) error {
 		return err
 	}
 
+	if args[1] == "android" {
+		if err := usePinnedJDK(); err != nil {
+			return err
+		}
+	}
+
 	return runPlatformWithRunner(args[0], args[1], rootPath, *configuration, defaultRunner)
 }
 
