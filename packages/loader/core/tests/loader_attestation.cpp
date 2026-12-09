@@ -177,6 +177,19 @@ static void ignoresResignedFields()
            != *canonicalDigest(patched, *parseSlice(patched)));
 }
 
+static void ignoresRoothideNamePadding()
+{
+    const std::string original = attested(kARM64E);
+    std::string roothide       = original;
+    // roothide writes per-device bytes after the NUL of the section header's "__TEXT".
+    std::memcpy(roothide.data() + kHeaderSize + 88 + 13, "\xa9\x20\xa2", 3);
+    assert(!evaluate(roothide, kARM64, kARM64E).failure);
+
+    std::string renamed           = original;
+    renamed[kHeaderSize + 88 + 2] = 'X';
+    assert(evaluate(renamed, kARM64, kARM64E).failure);
+}
+
 static void evaluatesThinSlices()
 {
     const std::string data      = attested(kARM64E);
@@ -338,6 +351,7 @@ int main()
     matchesGoCanonicalDigest();
     ignoresResignedFields();
     evaluatesThinSlices();
+    ignoresRoothideNamePadding();
     selectsFatSlices();
     rejectsMalformedLayouts();
     decodesPinnedKey();
