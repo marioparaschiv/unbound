@@ -849,7 +849,7 @@ jobs:
 
             - name: Publish stable iOS release
               if: needs.resolve-source.outputs.is_testflight != 'true' && inputs.release_dry_run != true
-              uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+              uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
               with:
                   tag_name: ${{ needs.resolve-source.outputs.ios_release_tag }}
                   name: ${{ needs.resolve-source.outputs.ios_release_title }}
@@ -866,7 +866,7 @@ jobs:
 
             - name: Publish stable Android release
               if: needs.resolve-source.outputs.is_testflight != 'true' && inputs.release_dry_run != true
-              uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+              uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
               with:
                   tag_name: ${{ needs.resolve-source.outputs.android_release_tag }}
                   name: ${{ needs.resolve-source.outputs.android_release_title }}
@@ -904,7 +904,7 @@ jobs:
 
             - name: Publish TestFlight prerelease
               if: needs.resolve-source.outputs.is_testflight == 'true' && inputs.release_dry_run != true
-              uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+              uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
               with:
                   tag_name: ${{ needs.resolve-source.outputs.ios_release_tag }}
                   name: ${{ needs.resolve-source.outputs.ios_release_title }}
@@ -997,7 +997,7 @@ jobs:
               run: zip -qr ../unbound-android-symbols.zip .
 
             - name: Publish Android prerelease
-              uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+              uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
               with:
                   tag_name: ${{ needs.resolve-source.outputs.android_release_tag }}
                   name: ${{ needs.resolve-source.outputs.android_release_title }}
