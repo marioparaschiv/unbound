@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.2](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.1...loader-v1.13.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **loader:** center the iOS alternate app icon ([#2519](https://github.com/marioparaschiv/unbound/issues/2519)) ([5964740](https://github.com/marioparaschiv/unbound/commit/59647407d55eb6f4f16f8c00cd745bd88dc84d4b))
+
 ## [1.13.1](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.0...loader-v1.13.1) (2026-11-28)
 
 
