@@ -37,7 +37,7 @@
 		"@types/react": "catalog:react",
 		"react": "catalog:react",
 		"react-native": "catalog:react",
-		"react-native-gesture-handler": "^3.5.0",
+		"react-native-gesture-handler": "^3.5.1",
 		"react-native-reanimated": "^4.8.0"
 	},
 	"peerDependencies": {

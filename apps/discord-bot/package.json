@@ -13,7 +13,7 @@
 	},
 	"dependencies": {
 		"@opentelemetry/api": "^1.10.0",
-		"@opentelemetry/exporter-logs-otlp-http": "^0.301.2",
+		"@opentelemetry/exporter-logs-otlp-http": "^0.302.0",
 		"@opentelemetry/resources": "^3.0.0",
 		"@opentelemetry/sdk-logs": "^3.0.0",
 		"@sapphire/decorators": "^6.2.0",
@@ -28,8 +28,8 @@
 		"colorette": "^2.0.20",
 		"discord.js": "^14.28.1",
 		"drizzle-orm": "1.0.0-rc.5",
-		"postgres": "^4.1.1",
-		"sharp": "^0.35.5"
+		"postgres": "^4.2.0",
+		"sharp": "^0.35.6"
 	},
 	"devDependencies": {
 		"@types/bun": "catalog:",

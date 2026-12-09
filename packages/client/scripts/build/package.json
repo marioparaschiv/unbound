@@ -10,8 +10,8 @@
 		"typebox": "^1.4.7"
 	},
 	"devDependencies": {
-		"@babel/core": "^7.29.7",
-		"@babel/plugin-transform-block-scoping": "^8.0.10",
+		"@babel/core": "^7.29.17",
+		"@babel/plugin-transform-block-scoping": "^7.29.17",
 		"@jridgewell/trace-mapping": "^0.3.31",
 		"@rollup/plugin-replace": "^6.0.3",
 		"@types/babel__core": "^7.20.5",
@@ -19,8 +19,8 @@
 		"@unbound-app/rollup-plugin-hermes": "workspace:*",
 		"babel-plugin-react-compiler": "1.0.0",
 		"react-devtools-core": "8.0.0",
-		"rolldown": "^1.3.3",
-		"rollup-plugin-swc3": "^0.12.2"
+		"rolldown": "^1.4.0",
+		"rollup-plugin-swc3": "^0.12.3"
 	},
 	"peerDependencies": {
 		"typescript": "catalog:"
