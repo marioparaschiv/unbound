@@ -6,5 +6,10 @@
 	"POSTER": "{rank}. {name}: {count} ({share}%)",
 	"BUSIEST_HOURS": "**Busiest hours**: {hours}",
 	"HOUR": "{hour}:00 ({count})",
-	"PER_DAY": "**Per day**: about {count, plural, one {# message} other {# messages}}"
+	"PER_DAY": "**Per day**: about {count, plural, one {# message} other {# messages}}",
+	"HIDDEN_CHANNELS_DESC": "Privately count hidden channels by category",
+	"HIDDEN_CHANNELS_NO_GUILD": "Run this command in a server.",
+	"HIDDEN_CHANNELS_EMPTY": "No hidden channel placeholders are available to count.",
+	"HIDDEN_CHANNELS_SECTION": "{name}: {count, plural, one {# hidden channel} other {# hidden channels}}",
+	"HIDDEN_CHANNELS_UNCATEGORIZED": "No category"
 }

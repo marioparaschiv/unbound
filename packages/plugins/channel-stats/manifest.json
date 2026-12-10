@@ -1,14 +1,14 @@
 {
 	"id": "unbound.channel-stats",
 	"name": "Channel Stats",
-	"description": "Shows who talks most and when a channel is busiest, from the messages you have loaded, only to you.",
+	"description": "Privately shows activity from loaded messages and counts hidden channels by category.",
 	"authors": [
 		{
 			"name": "adrian",
 			"id": "224617799434108928"
 		}
 	],
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"unbound": {
 		"min": "1.0.0"
 	},
