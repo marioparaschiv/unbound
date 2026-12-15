@@ -2,7 +2,7 @@ import { defineSettings, setting } from '@unbound-app/settings/schema';
 
 export default defineSettings({
 	emojis: setting.boolean({ default: true, title: 'EMOJIS', subtitle: 'EMOJIS_SUBTITLE' }),
-	emojiSize: setting.integer({ default: 48, min: 16, max: 160, step: 16, title: 'EMOJI_SIZE' }),
+	emojiSize: setting.integer({ default: 48, min: 16, max: 160, step: 8, title: 'EMOJI_SIZE' }),
 	stickers: setting.boolean({ default: true, title: 'STICKERS', subtitle: 'STICKERS_SUBTITLE' }),
 	stickerSize: setting.integer({
 		default: 160,
