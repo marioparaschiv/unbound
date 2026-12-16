@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.13.3](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.2...loader-v1.13.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **android:** support 32-bit Discord processes ([#2412](https://github.com/marioparaschiv/unbound/issues/2412)) ([3596266](https://github.com/marioparaschiv/unbound/commit/3596266058f8bef1c434b73c54374f0bd2fe57cd))
+* **loader:** keep Android Discord on React Native ([#2542](https://github.com/marioparaschiv/unbound/issues/2542)) ([274d81b](https://github.com/marioparaschiv/unbound/commit/274d81b5e502beb9fff86414649060a420fa43aa))
+* **loader:** keep Android runtime drains on the RuntimeScheduler ([#2618](https://github.com/marioparaschiv/unbound/issues/2618)) ([60e3349](https://github.com/marioparaschiv/unbound/commit/60e33498ed6fd851f24004d0f41d207c08b56a8f))
+
 ## [1.13.2](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.1...loader-v1.13.2) (2026-12-07)
 
 
