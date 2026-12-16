@@ -379,24 +379,34 @@ namespace {
         return type == R_AARCH64_JUMP_SLOT || type == R_AARCH64_GLOB_DAT || type == R_AARCH64_ABS64;
 #elif defined(__x86_64__)
         return type == R_X86_64_JUMP_SLOT || type == R_X86_64_GLOB_DAT;
+#elif defined(__arm__)
+        return type == R_ARM_JUMP_SLOT || type == R_ARM_GLOB_DAT || type == R_ARM_ABS32;
 #else
         return false;
 #endif
     }
 
-    void rebindRelocations(ElfW(Addr) base, const ElfW(Rela) * relocations, size_t count,
+    template <typename Relocation>
+    void rebindRelocations(ElfW(Addr) base, const Relocation *relocations, size_t count,
                            const ElfW(Sym) * symbols, const char *strings,
                            const RebindRequest &request)
     {
         for (size_t index = 0; relocations && index < count; index++)
         {
-            const ElfW(Rela) &relocation = relocations[index];
-            if (!isPointerRelocation(ELF64_R_TYPE(relocation.r_info)))
+            const Relocation &relocation = relocations[index];
+#if __SIZEOF_POINTER__ == 4
+            const auto type = ELF32_R_TYPE(relocation.r_info);
+            const auto symbolIndex = ELF32_R_SYM(relocation.r_info);
+#else
+            const auto type = ELF64_R_TYPE(relocation.r_info);
+            const auto symbolIndex = ELF64_R_SYM(relocation.r_info);
+#endif
+            if (!isPointerRelocation(type))
             {
                 continue;
             }
 
-            const ElfW(Sym) &symbol = symbols[ELF64_R_SYM(relocation.r_info)];
+            const ElfW(Sym) &symbol = symbols[symbolIndex];
             if (request.name != strings + symbol.st_name)
             {
                 continue;
@@ -445,8 +455,11 @@ namespace {
 
         const ElfW(Sym) *symbols = nullptr;
         const char *strings      = nullptr;
-        const ElfW(Rela) *plt = nullptr, *rela = nullptr;
-        size_t pltSize = 0, relaSize = 0;
+        const void *plt = nullptr;
+        const ElfW(Rel) *rel = nullptr;
+        const ElfW(Rela) *rela = nullptr;
+        size_t pltSize = 0, relSize = 0, relaSize = 0;
+        ElfW(Sword) pltRelType = sizeof(void *) == 4 ? DT_REL : DT_RELA;
         auto located = [&](ElfW(Addr) address) {
             return address < info->dlpi_addr ? address + info->dlpi_addr : address;
         };
@@ -461,10 +474,19 @@ namespace {
                     strings = reinterpret_cast<const char *>(located(entry->d_un.d_ptr));
                     break;
                 case DT_JMPREL:
-                    plt = reinterpret_cast<const ElfW(Rela) *>(located(entry->d_un.d_ptr));
+                    plt = reinterpret_cast<const void *>(located(entry->d_un.d_ptr));
                     break;
                 case DT_PLTRELSZ:
                     pltSize = entry->d_un.d_val;
+                    break;
+                case DT_PLTREL:
+                    pltRelType = entry->d_un.d_val;
+                    break;
+                case DT_REL:
+                    rel = reinterpret_cast<const ElfW(Rel) *>(located(entry->d_un.d_ptr));
+                    break;
+                case DT_RELSZ:
+                    relSize = entry->d_un.d_val;
                     break;
                 case DT_RELA:
                     rela = reinterpret_cast<const ElfW(Rela) *>(located(entry->d_un.d_ptr));
@@ -482,7 +504,17 @@ namespace {
             return 0;
         }
 
-        rebindRelocations(info->dlpi_addr, plt, pltSize / sizeof(ElfW(Rela)), symbols, strings,
+        if (pltRelType == DT_REL)
+        {
+            rebindRelocations(info->dlpi_addr, static_cast<const ElfW(Rel) *>(plt),
+                              pltSize / sizeof(ElfW(Rel)), symbols, strings, request);
+        }
+        else if (pltRelType == DT_RELA)
+        {
+            rebindRelocations(info->dlpi_addr, static_cast<const ElfW(Rela) *>(plt),
+                              pltSize / sizeof(ElfW(Rela)), symbols, strings, request);
+        }
+        rebindRelocations(info->dlpi_addr, rel, relSize / sizeof(ElfW(Rel)), symbols, strings,
                           request);
         rebindRelocations(info->dlpi_addr, rela, relaSize / sizeof(ElfW(Rela)), symbols, strings,
                           request);
