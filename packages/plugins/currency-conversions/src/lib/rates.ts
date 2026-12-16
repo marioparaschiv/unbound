@@ -105,8 +105,7 @@ async function fetchRates(): Promise<void> {
 export function refreshRates(): Promise<void> {
 	const saved = savedRates();
 	const complete =
-		saved &&
-		CURRENCIES.every((currency) => currency === saved.base || currency in saved.rates);
+		saved && CURRENCIES.every((currency) => currency === saved.base || currency in saved.rates);
 
 	if (saved && complete && Date.now() - saved.fetchedAt < MAX_AGE) return Promise.resolve();
 

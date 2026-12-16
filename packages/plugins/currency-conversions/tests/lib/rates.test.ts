@@ -93,10 +93,10 @@ describe('exchange rates from Frankfurter v2', () => {
 		bucket.set('rates', { base: 'EUR', rates: { EUR: 1, USD: 1.1 }, fetchedAt });
 		stubFetch(
 			() =>
-				new Response(
-					JSON.stringify([...rows(CURRENCIES), { ...rows(['SAR'])[0] }]),
-					{ status: 200, headers: { 'Content-Type': 'application/json' } },
-				),
+				new Response(JSON.stringify([...rows(CURRENCIES), { ...rows(['SAR'])[0] }]), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json' },
+				}),
 		);
 
 		await refreshRates();

@@ -333,7 +333,10 @@ void AndroidLoader::drainScheduledRuntimeWork(jsi::Runtime &runtime)
 
     if (drainQueuedRuntimeWork(runtime))
     {
-        requestRuntimeDrain(false);
+        // Stay on the scheduler: the JS-queue drain runs JS under Unbound's class loader, where a
+        // TurboModule's FindClass misses React Native's classes and leaves a pending exception that
+        // later aborts the app.
+        requestRuntimeDrain(true);
     }
 }
 

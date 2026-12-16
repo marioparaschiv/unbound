@@ -16,14 +16,14 @@
 #define HAVE_UNISTD_H                    1
 #define SIZEOF_DOUBLE                    8
 #if defined(__arm__)
-#define SIZEOF_LONG_DOUBLE               8
-#define SIZEOF_SIZE_T                    4
+#define SIZEOF_LONG_DOUBLE 8
+#define SIZEOF_SIZE_T      4
 #else
-#define SIZEOF_LONG_DOUBLE               16
-#define SIZEOF_SIZE_T                    8
+#define SIZEOF_LONG_DOUBLE 16
+#define SIZEOF_SIZE_T      8
 #endif
-#define STDC_HEADERS                     1
-#define VERSION                          "3.8.0"
+#define STDC_HEADERS 1
+#define VERSION      "3.8.0"
 
 #if defined(__x86_64__)
 #define HAVE_AS_X86_PCREL 1
