@@ -395,10 +395,10 @@ namespace {
         {
             const Relocation &relocation = relocations[index];
 #if __SIZEOF_POINTER__ == 4
-            const auto type = ELF32_R_TYPE(relocation.r_info);
+            const auto type        = ELF32_R_TYPE(relocation.r_info);
             const auto symbolIndex = ELF32_R_SYM(relocation.r_info);
 #else
-            const auto type = ELF64_R_TYPE(relocation.r_info);
+            const auto type        = ELF64_R_TYPE(relocation.r_info);
             const auto symbolIndex = ELF64_R_SYM(relocation.r_info);
 #endif
             if (!isPointerRelocation(type))
@@ -455,12 +455,12 @@ namespace {
 
         const ElfW(Sym) *symbols = nullptr;
         const char *strings      = nullptr;
-        const void *plt = nullptr;
-        const ElfW(Rel) *rel = nullptr;
-        const ElfW(Rela) *rela = nullptr;
+        const void *plt          = nullptr;
+        const ElfW(Rel) *rel     = nullptr;
+        const ElfW(Rela) *rela   = nullptr;
         size_t pltSize = 0, relSize = 0, relaSize = 0;
         ElfW(Sword) pltRelType = sizeof(void *) == 4 ? DT_REL : DT_RELA;
-        auto located = [&](ElfW(Addr) address) {
+        auto located           = [&](ElfW(Addr) address) {
             return address < info->dlpi_addr ? address + info->dlpi_addr : address;
         };
         for (const ElfW(Dyn) *entry = dynamic; entry->d_tag != DT_NULL; entry++)
@@ -514,6 +514,7 @@ namespace {
             rebindRelocations(info->dlpi_addr, static_cast<const ElfW(Rela) *>(plt),
                               pltSize / sizeof(ElfW(Rela)), symbols, strings, request);
         }
+
         rebindRelocations(info->dlpi_addr, rel, relSize / sizeof(ElfW(Rel)), symbols, strings,
                           request);
         rebindRelocations(info->dlpi_addr, rela, relaSize / sizeof(ElfW(Rela)), symbols, strings,
