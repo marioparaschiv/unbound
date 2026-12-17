@@ -2,8 +2,8 @@ import { BADGE_LIMIT, badgesSchema } from '@unbound-app/contracts/sponsors';
 import type { PerkId } from '@unbound-app/contracts/sponsors';
 import type { TSchema } from '@unbound-app/contracts/schema';
 
+import { LIFETIME_TIER_CENTS, isSponsoring } from '~/lib/sponsors/standing';
 import type { SponsorStanding } from '~/lib/sponsors/standing';
-import { isSponsoring } from '~/lib/sponsors/standing';
 import { hasPermission } from '~/lib/auth/access';
 
 export type PerkDefinition = {
@@ -22,7 +22,7 @@ export const PERKS = {
 		description:
 			'A badge of your own on your Discord profile, shown to everyone using Unbound. Animated GIFs work too.',
 		minimumMonthlyCents: 500,
-		minimumOneTimeCents: 3000,
+		minimumOneTimeCents: LIFETIME_TIER_CENTS,
 		config: badgesSchema,
 	},
 } satisfies Record<PerkId, PerkDefinition>;

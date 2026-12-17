@@ -1,6 +1,6 @@
 import { and, eq, inArray } from 'drizzle-orm';
 
-import { isSponsoring, perkGraceMs, standingOf } from '~/lib/sponsors/standing';
+import { hasSponsorStatus, perkGraceMs, standingOf } from '~/lib/sponsors/standing';
 import type { SponsorStanding, Sponsorship } from '~/lib/sponsors/standing';
 import { account, sponsorship } from '~/db/schema';
 import type { Transaction } from '~/db/database';
@@ -66,8 +66,8 @@ export async function getUserSponsorship(
 }
 
 /**
- * @description Finds which users sponsor publicly now: their linked GitHub sponsorship is active or in
- * grace, at any tier, and GitHub lists it as public.
+ * @description Finds which users sponsor publicly now: their linked GitHub sponsorship is active, in
+ * grace or once paid the lifetime tier, and GitHub lists it as public.
  * @param ctx The application context.
  * @param userIds The users.
  * @returns The ids of those who do.
@@ -92,7 +92,7 @@ export async function getPublicSponsors(ctx: AppContext, userIds: string[]): Pro
 
 	return new Set(
 		rows
-			.filter((row) => isSponsoring(standingOf(row.sponsorship, now, graceMs(ctx.env))))
+			.filter((row) => hasSponsorStatus(standingOf(row.sponsorship, now, graceMs(ctx.env))))
 			.map((row) => row.userId),
 	);
 }

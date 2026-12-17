@@ -235,6 +235,41 @@ describe('members', () => {
 		expect(members).toHaveLength(3);
 	});
 
+	test('a lapsed sponsorship still counts once the lifetime tier was paid', async () => {
+		const lifetime = await signUp();
+		const smaller = await signUp();
+
+		for (const { userId } of [lifetime, smaller]) {
+			await linkGitHub(ctx, userId, 'token');
+		}
+
+		const lapsed = {
+			state: 'cancelled',
+			oneTime: true,
+			endsAt: new Date(NOW.getTime() - 60 * DAY_MS),
+		} as const;
+
+		await seedSponsorship(ctx, {
+			githubId: lifetime.userId,
+			...lapsed,
+			largestOneTimeCents: 3000,
+		});
+		await seedSponsorship(ctx, {
+			githubId: smaller.userId,
+			...lapsed,
+			largestOneTimeCents: 2900,
+		});
+
+		const members = await reads.members({ by: 'user', ids: [lifetime.userId, smaller.userId] });
+
+		expect(members.map((row) => [row.userId, row.isSponsor])).toEqual(
+			expect.arrayContaining([
+				[lifetime.userId, true],
+				[smaller.userId, false],
+			]),
+		);
+	});
+
 	test('an addon developer maintains a listed addon with a live version', async () => {
 		const owner = await signUp();
 		const helper = await signUp();
