@@ -1,7 +1,7 @@
 import { and, eq, exists, inArray, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
-import { isSponsoring, perkGraceMs, standingOf } from '~/lib/sponsors/standing';
+import { hasSponsorStatus, perkGraceMs, standingOf } from '~/lib/sponsors/standing';
 import { addon, addonMaintainer, account, sponsorship } from '~/db/schema';
 import type { ReadDatabase, ResolvedReadOptions } from '~/lib/bot/reads';
 import type { Member, MemberQuery } from '~/lib/bot/types';
@@ -85,7 +85,7 @@ export async function readMembers(
 		discordId: row.discordId,
 		githubId: row.githubId,
 		isAddonDeveloper: row.isAddonDeveloper,
-		isSponsor: isSponsoring(standingOf(row.sponsorship ?? undefined, now, grace)),
+		isSponsor: hasSponsorStatus(standingOf(row.sponsorship ?? undefined, now, grace)),
 	}));
 }
 

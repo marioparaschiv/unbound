@@ -8,6 +8,9 @@ export type Sponsorship = typeof sponsorship.$inferSelect;
 /** Days sponsor perks outlast a sponsorship unless `SPONSOR_PERK_GRACE_DAYS` says otherwise. */
 export const DEFAULT_PERK_GRACE_DAYS = 7;
 
+/** The price of the one-time lifetime tier, in cents; a one-time payment this large keeps sponsor status for good. */
+export const LIFETIME_TIER_CENTS = 3000;
+
 export type SponsoringStanding =
 	| { kind: 'active'; sponsorship: Sponsorship }
 	| { kind: 'grace'; sponsorship: Sponsorship; until: Date };
@@ -80,4 +83,32 @@ export function isSponsoring(standing: SponsorStanding): standing is SponsoringS
 	return standing.kind === 'active' || standing.kind === 'grace';
 }
 
-export default { DEFAULT_PERK_GRACE_DAYS, perkGraceMs, standingOf, isSponsoring };
+/**
+ * @description Checks whether a sponsor ever paid the one-time lifetime tier, which outlasts their sponsorship.
+ * @param standing The standing, lapsed ones included.
+ * @returns Whether their largest one-time payment reaches the lifetime tier.
+ */
+export function isLifetimeSponsor(standing: SponsorStanding): boolean {
+	return (
+		standing.kind !== 'none' && standing.sponsorship.largestOneTimeCents >= LIFETIME_TIER_CENTS
+	);
+}
+
+/**
+ * @description Checks whether a standing holds sponsor status: sponsoring now, in grace, or a lifetime sponsor.
+ * @param standing The standing.
+ * @returns Whether they count as a sponsor.
+ */
+export function hasSponsorStatus(standing: SponsorStanding): boolean {
+	return isSponsoring(standing) || isLifetimeSponsor(standing);
+}
+
+export default {
+	DEFAULT_PERK_GRACE_DAYS,
+	LIFETIME_TIER_CENTS,
+	perkGraceMs,
+	standingOf,
+	isSponsoring,
+	isLifetimeSponsor,
+	hasSponsorStatus,
+};
