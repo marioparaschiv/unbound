@@ -1,0 +1,84 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: iphoneos-arm iphoneos-arm64
+Codename: ios
+Components: main
+Date: Wed, 09 Dec 2026 04:25:01 +0000
+Description: The official APT repository for Unbound
+Label: Unbound Repo
+Origin: Unbound Repo
+Suite: stable
+Version: 1.0
+MD5Sum:
+ 92d263229ed15966ef4e08af18fc8e52             1247 Contents-iphoneos-arm
+ 0324dcb98b99cd4563ecfe0c3a3276e2              360 Contents-iphoneos-arm.bz2
+ c8dd1afac601631ede18a29df38e576b              339 Contents-iphoneos-arm.gz
+ 4afeb3d9a01febf8423c6ca18d30a2c8              444 Contents-iphoneos-arm.lz4
+ 6be0c26e003d98a128f08e49c5e97846              337 Contents-iphoneos-arm.lzma
+ 38c6672dba2d7fd37bfd233829b54e48              392 Contents-iphoneos-arm.xz
+ efc4d1210408f4c48490e9d7263c9874              312 Contents-iphoneos-arm.zst
+ 31d267ca831aa0de6b8dc8e8cc5a5aac            26730 Packages
+ 99da4b374b10ff7073b102d3fb865d06             5676 Packages.bz2
+ 78c5fcb0f726eb8a20b2af8030960cb3             6073 Packages.gz
+ a2d5c1a5c92f938220598dc002d088ab             5372 Packages.xz
+ da458ab0222a42130e3ff133d5a177a9             5221 Packages.zst
+ e5a4711aa7e3aa645c242cde0e8532a0              233 Release
+SHA1:
+ 7adc223c88b2565d7010b72952f8eed616a0cb61             1247 Contents-iphoneos-arm
+ 42ba21c307f61e4ee4576331bca500d0e6cf9596              360 Contents-iphoneos-arm.bz2
+ 2254c89e547d78c0159d345fd2cd119195fd5870              339 Contents-iphoneos-arm.gz
+ 26ffe9fb54445babdda5cf14d42b9af6ab921226              444 Contents-iphoneos-arm.lz4
+ 885bda8fd9030b714b9f8e116717ce7111978fce              337 Contents-iphoneos-arm.lzma
+ ab5dca20eab5cd51aa445257509f6540a1f42099              392 Contents-iphoneos-arm.xz
+ 48789cbbccda4a1462c2205ae4b877f6987f9de8              312 Contents-iphoneos-arm.zst
+ 6df3209d9902ae535779126a3dcbc6adbfc0601b            26730 Packages
+ 622d228fd52d324085c3cd97fea8ccaeba29baf0             5676 Packages.bz2
+ b706d6665a250df7a4ff86dd2b280cd9e4816d56             6073 Packages.gz
+ 7d8d13a8e4be6cf0a3c2274c10e7185e81a1901f             5372 Packages.xz
+ ec52cca8a1b84400e630d1d78821d9b6b0a8367d             5221 Packages.zst
+ adb7c3a97263d1d73b778ea1f189ea9d9a3dba8c              233 Release
+SHA256:
+ ad2246fb3de89c2bed3ab0485288977079832189668ad92d528dfe91dd21f0fc             1247 Contents-iphoneos-arm
+ b40e7434be02238296c55cf19313b7e70af4f34c10c544c53260b2f73d50ddae              360 Contents-iphoneos-arm.bz2
+ ff9d199bf75cc57816bb7964cff51b608709d2748cc48108b5f6bfdf7604090f              339 Contents-iphoneos-arm.gz
+ 5448998398c67dde044822f5dc606bedc8cc8430face5259ec8630927bad8dbc              444 Contents-iphoneos-arm.lz4
+ cc6f63a0c3a90051e0977346ee46180f662d4bd3c7ef72ee02d9524f4676d27c              337 Contents-iphoneos-arm.lzma
+ d63b5da407c9958650a003c09992b42f65c6014d23bef508f7741bf40b820cfc              392 Contents-iphoneos-arm.xz
+ d7859b651f269f926982d8807afc070a5fc81cd875511951dedb73ede8b3bf2a              312 Contents-iphoneos-arm.zst
+ de8cc5578163dad1dcc1ad6674655dcd44cdddfcc49c0f89bb238c62604ed277            26730 Packages
+ 9797ee420335dfdb0b163f46c9f3611fc9002e32ace1a4193196a0d82f9ed601             5676 Packages.bz2
+ 75f05356f7ec14f5375adbbac91c0206cb317072f462d9e0bc376c1c358343b0             6073 Packages.gz
+ 6a50dcab9021da916668ff0e82e46570520eb999466323a82002038136a5942b             5372 Packages.xz
+ b8a925e20d37dfdafcb45207abe16c19f9619504f9a467118e4590cd9578a37f             5221 Packages.zst
+ 7acbfb4dc7622d8a06a69dcc19ae60fd61ede7b247f7c01607f3b82af3f200a2              233 Release
+SHA512:
+ 2632c732795584aa8ab44fd585b5ad337b8bc4f3ea3c3dd25f8f185d33bc79fba939f718dbee538c804066dde11468529995fdbe10e742da64f85f30f044f1a3             1247 Contents-iphoneos-arm
+ 5f90cd7aae9bb30926d6157e4f440487105dc76212489d5605a5ce11a7d84659685c99839b25c99065d65471e9a55086feaf78ff52e3e02b6c41340ae1f536ce              360 Contents-iphoneos-arm.bz2
+ 1b204bb6f4d1a314898fea10e903863a5243daaabc28f113537184f887e817c28b83ba5556903fefd092c16c476007d7ff65a0f31860cd29f107c593643ab010              339 Contents-iphoneos-arm.gz
+ 5ad9b1350369659e891df3acdae32585d19b1524ee59dce6518b5aca8b37a5bd1cca54c993288bbd133199a29cf06db47e6b2b51137d5ed86dfc329622df8440              444 Contents-iphoneos-arm.lz4
+ ada918bd7617025862eaaaf1e78bb4e3dea555e860d1fe62b4307011480969e2e7b4b698c5fc765de428772dce081351d0d3f6de2db61e41ba4cfa54a6347760              337 Contents-iphoneos-arm.lzma
+ 6a666d0c265ef597fa2d2bcec55dd3cc7fc0a6fc6e1bec5f4d18433c701a68c427e44f465d6329883d040d5618443412c983c2cd06fd9b920a09cde31fa171b2              392 Contents-iphoneos-arm.xz
+ 0361ca22c47773c05d6d5d7461cd5a6a9a50f44032db47e703f472eb545f8eb4bdc957e5af1cb63caa0d45b22e5f05754b78c0af67025c7459732eeae486db08              312 Contents-iphoneos-arm.zst
+ cfefe49b3a8c6644115d29814b5d06546124364a7bea77301c8df16fa5cdae130fda353c90823f9147102b5e38c760479aa038e3d55c4bde6ae6b987ee67f35d            26730 Packages
+ c8c0f2330b0dd4e576862d907b95b2dd64223088116acfe2a81159155819c4ee3f8ef9ceaba002e024104d191dbc650a86cf9325e5be9a0dc0d4f2efd232a219             5676 Packages.bz2
+ f26555df1d3bd646c3d19587e8b18ab2eff64fc3f5c37bed32fa6fc4143000c92815f4a5c956f97ed4b6089cd26da54a2d08dd01c1b4b13e74eaa1986a11e4b3             6073 Packages.gz
+ 6db0cb8308123d24f304a06c62f81c86b26f12ffdabf5879488384ab2d29a82d26dc465229d0e02087926ad8356e867abd4be1505f182896e884858a9da939b3             5372 Packages.xz
+ 0776f932cbec5ab93f2ebf33df75ca0cb61211d496df66ec205d2bbd6430988e83fd3c3b41c800014396fce9c523f961c699e74df5d0afa4cef11349560be211             5221 Packages.zst
+ 16e4fc88960777d75aab136038a212a4a730f604480eb04bd50a33b6cb6eca03b23e562344902cfba22fa91c286045ae7ae409925ab56a400a6188a5caa8aa89              233 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEQ593OzeLHEE7+w7OyThRxhxF6RIFAmsY2B0ACgkQyThRxhxF
+6RLqWA//djmgVOp+RFZeYop5PIw5kuYizlMDg4VOZ9Lmxa7bPE6AdZz92qjb06Ud
+5DudQNq0P3KOqixCE0sJrS0x6EDjj/ozevqNjifMfnQqLeX3q1jF87bK5kniIV6g
+uuKYGC26nQemBvX4P38Ua9hcX4ZNElDXUUoCTnjUOKOEXii+/LYe/rueAtDbg09H
+5PvNqnkGphYaw98Y5D3Z920hR+6O91iQadW5iJLUi47ys4JGkuflvo6y12d/g5Po
+gi3OLv74T4QVFegHIO8Np8VfH08bElWX4UlZ4hms+/OblfCbI9hXCzf8U92Xtku5
+MecGToVhnE3oKqw56e1JFMIWlqDvkRavzBor8ihVdD6HPCAFw4mSf4b97ETb4c1V
+6dt/NkKjtTCl2lmEiT4cKYhllsJrmWOrQTya5+aXGb+1kl4pN442lEcqjkcayLUa
+jomjRb/LTrYzSJ8MKIaVrM3W5NMdvYfcJmp5Zp9CfJXmWSABZ/8xg4OuWwZVp/X0
+UKWQi814GWGtCTCRaBqpY3GOIv4jm7SHBmv59PWDU8HCEQTfK6J8X8ZCPR6G33xR
+CTLUHZFK1wAZNQ+A/eBX7d10lVGg2cO0IpReSHCxgVJ1ijnTJqCPsE5sXTYzNK34
+gFjUn8xl7g8MlTT7TSSURWO4svcHfabQN3I2qcWLUsGbA/i/m9Y=
+=s955
+-----END PGP SIGNATURE-----
