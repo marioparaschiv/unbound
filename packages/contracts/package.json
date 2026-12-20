@@ -17,9 +17,9 @@
 	},
 	"dependencies": {
 		"@unbound-app/types": "workspace:*",
-		"marked": "^18.2.1",
+		"marked": "^18.4.2",
 		"picomatch": "^4.0.7",
-		"typebox": "^1.4.7",
+		"typebox": "^1.4.10",
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
