@@ -63,7 +63,7 @@
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"diff": "^9.0.0",
-		"drizzle-orm": "1.0.0-rc.5",
+		"drizzle-orm": "1.0.0-rc.6",
 		"frimousse": "npm:@marioparaschiv/frimousse@0.5.0-custom.4",
 		"marked": "^18.2.1",
 		"motion": "^14.13.0",
