@@ -1,0 +1,23 @@
+{
+  "revision": "a0a5827b2",
+  "channel": "beta",
+  "buildTime": "2026-12-26T10:44:55.348Z",
+  "bytecodeVersions": [
+    98
+  ],
+  "nativeBridge": {
+    "api": "1.5.0",
+    "abi": "1.0.0"
+  },
+  "minLoaderVersion": "1.4.0",
+  "sha512": {
+    "devtools.98.bundle": "49e2802b970f62a969c02f3da98f151ec1babeaa25c9dd1e2b46427ecb1f83a4ea45449043479d800cb3bcf6f4a5681f8ea7f3e03877de8c7b9fc03d34abf00c",
+    "devtools.js": "1ecc519513370d63a52023df2329d2a1defa18e164793837c750cd29b1f45f646b74079b7c12a5560097d73ec44e33e7c51a8e8e4810e69a3469c8c1c59eb89c",
+    "unbound-dev.98.bundle": "a111c57fcbc1cfb2b21c0e4bdff70b0d15f90058bab936a4b67ae6e3ca725f813f7d357975c168d172491f79af39a0f3b57e1b51efa87cfdcc4f39461db6da87",
+    "unbound-dev.js": "a2d4a826e06b12a20f878a024d14c7fbfa0a7afbdf16ec398b38b9fd25fa0040ce2c011174701dfc535dd561efba662cb8a3e6537581662e7f886da3aa87b8e1",
+    "unbound.98.bundle": "eeadbe5e0cc1418ff2b256cea44da2f96dcf2db9e38d0ca2f0d70e8d1bad07eb9f3918730738d1ea7ce9a12ec1a9704b4d9a493f56493bb3958d2a1b65c93242",
+    "unbound.js": "bf76adc4a3837bf18ff4509bd45337a85e0bcc2fc5f03b512e985f57d9adca80f980203d51ca6b2ad7fd6db1f247b36da7f2b5c5499d60942ccbabaf2528d91b"
+  },
+  "contentHash": "211aa08798c537bbd9a0d7e1386c53a7b156019bce003a224224032eee237c33",
+  "importantAt": "2026-11-28T05:33:15Z"
+}
