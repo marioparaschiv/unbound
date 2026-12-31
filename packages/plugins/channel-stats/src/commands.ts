@@ -1,6 +1,8 @@
 import { commands, flux } from '@unbound-app/api';
+import type { FluxStore } from '@unbound-app/api/flux';
 import { format, messages as strings } from '@unbound-app/i18n';
 
+import { hiddenChannelCounts, type GuildChannel } from '~/lib/hidden-channels';
 import { channelStats, type ChannelStats, type StatsMessage } from '~/lib/stats';
 
 type StoredMessage = {
@@ -9,6 +11,10 @@ type StoredMessage = {
 };
 type MessageStore = {
 	getMessages(channelId: string): { toArray?: () => StoredMessage[] } | undefined;
+};
+
+type ChannelStore = FluxStore & {
+	getMutableGuildChannelsForGuild?(guildId: string): Record<string, GuildChannel> | undefined;
 };
 
 function readMessage({ author, timestamp }: StoredMessage): StatsMessage | undefined {
@@ -47,8 +53,32 @@ function statsText(stats: ChannelStats): string {
 	].join('\n');
 }
 
+function hiddenChannelsText(guildId: string) {
+	const store = flux.getStore('Channel', { lazy: false }) as ChannelStore | undefined;
+	const channels = Object.values(store?.getMutableGuildChannelsForGuild?.(guildId) ?? {});
+	const { sections, uncategorized } = hiddenChannelCounts(channels);
+	const lines = sections.map(({ name, count }) =>
+		format('HIDDEN_CHANNELS_SECTION', {
+			// The reply renders Discord Markdown, so treat category names as plain text.
+			name: name.replace(/[\\`*_~|<>]/g, '\\$&'),
+			count,
+		}),
+	);
+
+	if (uncategorized) {
+		lines.unshift(
+			format('HIDDEN_CHANNELS_SECTION', {
+				name: strings.HIDDEN_CHANNELS_UNCATEGORIZED,
+				count: uncategorized,
+			}),
+		);
+	}
+
+	return lines.length ? lines.join('\n') : strings.HIDDEN_CHANNELS_EMPTY;
+}
+
 /**
- * @description Adds `/channelstats`, which sums up the messages loaded in the open channel and shows it only to you.
+ * @description Adds private commands for loaded message stats and hidden channel counts.
  */
 export function registerChannelStats(): void {
 	commands.register({
@@ -58,6 +88,17 @@ export function registerChannelStats(): void {
 				const stats = channelStats(loadedMessages(channel.id));
 
 				return { content: stats ? statsText(stats) : strings.NO_MESSAGES, ephemeral: true };
+			},
+		},
+		hiddenchannels: {
+			description: 'HIDDEN_CHANNELS_DESC',
+			execute(_options, { guild }) {
+				return {
+					content: guild
+						? hiddenChannelsText(guild.id)
+						: strings.HIDDEN_CHANNELS_NO_GUILD,
+					ephemeral: true,
+				};
 			},
 		},
 	});

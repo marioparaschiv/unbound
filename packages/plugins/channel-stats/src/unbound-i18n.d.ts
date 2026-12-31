@@ -19,6 +19,16 @@ declare module '@unbound-app/i18n' {
 		readonly HOUR: string;
 		/** **Per day**: about {count, plural, one {# message} other {# messages}} */
 		readonly PER_DAY: string;
+		/** Privately count hidden channels by category */
+		readonly HIDDEN_CHANNELS_DESC: string;
+		/** Run this command in a server. */
+		readonly HIDDEN_CHANNELS_NO_GUILD: string;
+		/** No hidden channel placeholders are available to count. */
+		readonly HIDDEN_CHANNELS_EMPTY: string;
+		/** {name}: {count, plural, one {# hidden channel} other {# hidden channels}} */
+		readonly HIDDEN_CHANNELS_SECTION: string;
+		/** No category */
+		readonly HIDDEN_CHANNELS_UNCATEGORIZED: string;
 	};
 
 	/** The placeholder values each message that has placeholders takes. */
@@ -28,6 +38,7 @@ declare module '@unbound-app/i18n' {
 		BUSIEST_HOURS: { hours: string | number };
 		HOUR: { hour: string | number; count: string | number };
 		PER_DAY: { count: number };
+		HIDDEN_CHANNELS_SECTION: { name: string | number; count: number };
 	};
 
 	/** Each message in the user's locale, falling back to en-US. */
