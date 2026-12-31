@@ -5,6 +5,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace loader::attestation {
 constexpr uint32_t kMagic               = 0x41545453u;
@@ -46,6 +47,7 @@ struct SliceLayout {
     bool hasLinkedit            = false;
     int32_t cpuType             = 0;
     int32_t cpuSubtype          = 0;
+    std::vector<size_t> nameFields;
 };
 
 struct Evaluation {
