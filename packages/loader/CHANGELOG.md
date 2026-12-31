@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.4](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.3...loader-v1.13.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **loader:** ignore roothide name padding in attestation digest ([#2474](https://github.com/marioparaschiv/unbound/issues/2474)) ([9ba3da2](https://github.com/marioparaschiv/unbound/commit/9ba3da28501fcb691fbe62b01c3f5d68e99da300))
+
 ## [1.13.3](https://github.com/marioparaschiv/unbound/compare/loader-v1.13.2...loader-v1.13.3) (2026-12-16)
 
 
